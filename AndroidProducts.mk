@@ -1,5 +1,5 @@
 PRODUCT_MAKEFILES := \
-	$(LOCAL_DIR)/monaco_go.mk
+	$(LOCAL_DIR)/monaco.mk
 
 COMMON_LUNCH_CHOICES := \
-        monaco_go-userdebug
+        monaco-userdebug

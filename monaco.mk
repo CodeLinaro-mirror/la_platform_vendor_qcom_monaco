@@ -32,7 +32,7 @@ PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
+DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay-go
 
 # Add Runtime Resource Overlay package
 PRODUCT_PACKAGES += \
@@ -130,8 +130,8 @@ PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapminfree=512k \
      dalvik.vm.heapmaxfree=8m
 # Target naming
-PRODUCT_NAME := monaco_go
-PRODUCT_DEVICE := monaco_go
+PRODUCT_NAME := monaco
+PRODUCT_DEVICE := monaco
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := Monaco for arm
 
@@ -216,11 +216,11 @@ PRODUCT_PACKAGES += \
   update_engine_sideload
 
 endif
-DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco_go/framework_manifest.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 
-DEVICE_MANIFEST_FILE := device/qcom/monaco_go/manifest.xml
+DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
 ifeq ($(ENABLE_AB), true)
-DEVICE_MANIFEST_FILE += device/qcom/monaco_go/manifest_ab.xml
+DEVICE_MANIFEST_FILE += device/qcom/monaco/manifest_ab.xml
 endif
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
