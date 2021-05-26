@@ -16,6 +16,7 @@ endif
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
 
+BOARD_SEPOLICY_DIR := device/qcom/sepolicy
 ##############################Go configs###########################################
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
