@@ -61,7 +61,6 @@ CLOCKWORK_ENABLE_TELEPHONY := true
 # Enable Traditional Watch Mode (TWM)
 #CLOCKWORK_ENABLE_TRADITIONAL_WATCH_MODE := true
 CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
-
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN := false
 
@@ -96,6 +95,7 @@ PRODUCT_PACKAGES += disable_configstore
 
 
 #########################End of Go configs########################################
+
 
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
@@ -249,6 +249,13 @@ ifeq ($(TARGET_USES_5.4_KERNEL), true)
 TARGET_EXCLUDES_DISPLAY_PP := true
 endif
 
+#include sensors makefiles
+#$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
+#$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
+#$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
+#$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
+
+
 ###########
 # Target configurations
 
@@ -341,6 +348,7 @@ PRODUCT_VENDOR_MOVE_ENABLED := true
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 TARGET_SUPPORT_SOTER := true
 TARGET_MOUNT_POINTS_SYMLINKS := false
+
 BOARD_VNDK_VERSION := current
 TARGET_MOUNT_POINTS_SYMLINKS := false
 
@@ -378,16 +386,36 @@ $(call add-product-dex-preopt-module-config,$(dex2oat_blacklist),disable)
 #----------------------------------------------------------------------
 include device/qcom/wlan/bengal/wlan.mk
 
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
-# TODO: Relocate the system product.mk files pickup into qssi lunch, once it is up.
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
-###################################################################################
+#include keymaster and qseecomd makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/keymaster_vendor_proprietary_board.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/keymaster_vendor_proprietary_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/qseecomd_vendor_proprietary_product.mk)
 
-#############include power make files##############################################
+#include adsprpc makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/dspservices_vendor_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/adsprpc_system_product.mk)
+
+# include gps makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-system-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product-hal.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product-opensource.mk)
+
+#include power makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/power-vendor-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/power-vendor-board.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk)
+
+#Enable vibrator packages
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_product.mk)
+
+#Enable perf products if exiss
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
 ###################################################################################
