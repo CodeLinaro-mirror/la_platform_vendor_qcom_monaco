@@ -25,7 +25,8 @@ TARGET_USES_UEFI := true
 TARGET_NO_KERNEL := false
 
 BOARD_PRESIL_BUILD := true
--include $(QCPATH)/common/bengal_32go/BoardConfigVendor.mk
+
+-include $(QCPATH)/common/monaco/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 
