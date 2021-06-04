@@ -188,8 +188,15 @@ CLOCKWORK_ENABLE_TELEPHONY := true
 CLOCKWORK_ENABLE_TAPANDPAY := true
 CLOCKWORK_ENABLE_GOOGLEPARTNERSETUP := true
 
+TARGET_USES_AOSP := true
+TARGET_USES_AOSP_FOR_AUDIO := true
+TARGET_USES_QCOM_BSP := false
+ifeq ($(TARGET_USES_AOSP),true)
+TARGET_DISABLE_DASH := true
+endif
+
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
 
 $(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
 # List available watch ringtones in Settings->Sound->Watch ringtone option
@@ -206,12 +213,6 @@ PRODUCT_BRAND := qti
 PRODUCT_MODEL := Monaco for arm
 
 
-TARGET_USES_AOSP := true
-TARGET_USES_AOSP_FOR_AUDIO := true
-TARGET_USES_QCOM_BSP := false
-ifeq ($(TARGET_USES_AOSP),true)
-TARGET_DISABLE_DASH := true
-endif
 
 #Binder size property
 PRODUCT_PROPERTY_OVERRIDES += \
