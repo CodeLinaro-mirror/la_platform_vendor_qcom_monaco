@@ -266,7 +266,7 @@ QCOM_BOARD_PLATFORMS += monaco
 ENABLE_VENDOR_IMAGE := true
 
 # default is nosdcard, S/W button enabled in resource
-PRODUCT_CHARACTERISTICS := nosdcard
+PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 BOARD_FRP_PARTITION_NAME := frp
 
@@ -406,6 +406,8 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-produ
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-system-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product-hal.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product-opensource.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/gps-board.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/gps-system-board.mk)
 
 #include power makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/power-vendor-product.mk)
