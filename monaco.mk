@@ -100,8 +100,6 @@ PRODUCT_PACKAGES += disable_configstore
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
 $(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
-# include additional build utilities
- -include $(BOARD_COMMON_DIR)/utils.mk
 
 PRODUCT_BUILD_SYSTEM_IMAGE := true
 PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
