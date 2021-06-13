@@ -26,6 +26,9 @@ TARGET_SUPPORTS_WEARABLES := true
 TARGET_SUPPORTS_WEAR_OS := true
 # todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
 TARGET_SUPPORTS_ANDROID_WEAR := true
+TARGET_SUPPORTS_WEAR_AON := true
+AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
+TARGET_SYSTEM_PROP := device/qcom/monaco/system.prop
 # Target supports smartPA
 WEARABLE_SUPPORTS_TFA_SMARTPA := true
 
@@ -358,6 +361,10 @@ TARGET_MOUNT_POINTS_SYMLINKS := false
 
 PRODUCT_BOOT_JARS += telephony-ext
 PRODUCT_PACKAGES += telephony-ext
+
+# Enable telephpony ims feature
+PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 PRODUCT_BOOT_JARS += tcmiface
 
