@@ -402,6 +402,12 @@ include device/qcom/wlan/bengal/wlan.mk
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
+#include sensors makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
+
 #include keymaster and qseecomd makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/keymaster_vendor_proprietary_board.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/keymaster_vendor_proprietary_product.mk)
