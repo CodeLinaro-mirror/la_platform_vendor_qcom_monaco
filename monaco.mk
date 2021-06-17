@@ -82,6 +82,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
   dalvik.vm.dex2oat-threads=4 \
   dalvik.vm.boot-dex2oat-threads=4 \
 
+$(call inherit-product-if-exists, vendor/qcom/gpu/monaco/monaco-gpu-vendor.mk)
 ############### End Wearables Specfic Flags ################
 
 ##############################Go configs###########################################
@@ -408,6 +409,10 @@ include device/qcom/wlan/bengal/wlan.mk
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
+#include display makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/display-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/display-board.mk)
+
 #include sensors makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
