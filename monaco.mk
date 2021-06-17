@@ -68,6 +68,16 @@ CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN := false
 
+# Support for new wear boot animation
+PRODUCT_COPY_FILES += \
+     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
+
+# Set logcat buffer size to 1Mb for userdebug and eng build
+ifneq (,$(filter eng userdebug, $(TARGET_BUILD_VARIANT)))
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.logd.size=1048576
+endif
+
 PRODUCT_PROPERTY_OVERRIDES += \
   dalvik.vm.dex2oat-threads=4 \
   dalvik.vm.boot-dex2oat-threads=4 \
