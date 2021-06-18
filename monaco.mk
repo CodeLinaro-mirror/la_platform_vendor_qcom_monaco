@@ -185,9 +185,9 @@ PRODUCT_SUPPORTS_VERITY := false
 ###########
 PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapstartsize=8m \
-     dalvik.vm.heapsize=512m \
+     dalvik.vm.heapsize=128m \
      dalvik.vm.heaptargetutilization=0.75 \
-     dalvik.vm.heapminfree=512k \
+     dalvik.vm.heapminfree=6m \
      dalvik.vm.heapmaxfree=8m
 
 # Setting this flag to 'true' adds all telephony related packages listed
