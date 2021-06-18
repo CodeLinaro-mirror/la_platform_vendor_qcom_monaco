@@ -267,6 +267,12 @@ endif
 #$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
 #$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
 
+TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
+
+# media_profiles and media_codecs xmls for monaco
+ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
+PRODUCT_COPY_FILES += $(BOARD_COMMON_DIR)/media/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
+endif
 
 ###########
 # Target configurations
@@ -431,6 +437,12 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendo
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
+
+#include diag and media makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/diag-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/media-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/media-external-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/media-noship-product.mk)
 
 #include keymaster and qseecomd makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/keymaster_vendor_proprietary_board.mk)
