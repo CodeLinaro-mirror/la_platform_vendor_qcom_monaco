@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2015 Google Inc. -->
+<resources>
+    <bool name="profile_supported_hfpclient">true</bool>
+    <bool name="profile_supported_hs_hfp">true</bool>
+
+    <!-- Use 30ms (24 * 1.25) for high power intervals. -->
+    <integer name="gatt_high_priority_min_interval">24</integer>
+    <integer name="gatt_high_priority_max_interval">24</integer>
+
+    <!-- Use 0 latency for high power mode. -->
+    <integer name="gatt_high_priority_latency">0</integer>
+</resources>

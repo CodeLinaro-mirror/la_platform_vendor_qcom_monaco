@@ -37,6 +37,7 @@ BOARD_SEPOLICY_DIR := device/qcom/sepolicy
 BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt/msm8937_32
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
+DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
 
 TARGET_EXCLUDES_DISPLAY_PP := true
@@ -83,8 +84,6 @@ TARGET_HAS_LOW_RAM := true
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
-
-DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay-go
 
 # Add Runtime Resource Overlay package
 PRODUCT_PACKAGES += \
