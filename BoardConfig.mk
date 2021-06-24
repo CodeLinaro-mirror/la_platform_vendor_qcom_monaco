@@ -158,6 +158,9 @@ TARGET_INIT_VENDOR_LIB := libinit_msm
 TARGET_KERNEL_APPEND_DTB := false
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 
+#Enable PD locater/notifier
+TARGET_PD_SERVICE_ENABLED := true
+
 #Enable peripheral manager
 TARGET_PER_MGR_ENABLED := true
 
