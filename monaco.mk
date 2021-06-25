@@ -395,6 +395,8 @@ dex2oat_blacklist := ClockworkPlayAutoInstallConfig \
                      VZMessages
 $(call add-product-dex-preopt-module-config,$(dex2oat_blacklist),disable)
 
+# diag-router
+TARGET_HAS_DIAG_ROUTER := true
 
 #----------------------------------------------------------------------
 # wlan specific
