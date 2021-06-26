@@ -312,6 +312,25 @@ PRODUCT_PACKAGES += \
 endif
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 
+
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+      ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
+
+PRODUCT_PROPERTY_OVERRIDES += \
+persist.vendor.qcom.bluetooth.soc=slate
+
+# Enable A2DP offload
+PRODUCT_PROPERTY_OVERRIDES += \
+ro.bluetooth.a2dp_offload.supported=true
+
+# Vendor property for enable A2DP offload
+PRODUCT_PROPERTY_OVERRIDES += \
+persist.bluetooth.a2dp_offload.disabled =false
+
+# A2DP offload DSP supported encoder list
+PRODUCT_PROPERTY_OVERRIDES += \
+persist.bluetooth.a2dp_offload.cap=sbc
+
 DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
