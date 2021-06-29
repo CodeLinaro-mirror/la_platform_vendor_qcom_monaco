@@ -446,6 +446,9 @@ $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendo
 #Enable vibrator packages
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_product.mk)
 
+#include kernel test makefile
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/kernel-tests-internal_vendor_board.mk)
+
 #Enable perf products if exiss
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
 ###################################################################################
