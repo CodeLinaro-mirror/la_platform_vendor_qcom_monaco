@@ -35,7 +35,7 @@ WEARABLE_SUPPORTS_TFA_SMARTPA := true
 BOARD_COMMON_DIR := device/qcom/common
 BOARD_SEPOLICY_DIR := device/qcom/sepolicy
 BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
-BOARD_BT_DIR := hardware/qcom/bt/msm8937_32
+BOARD_BT_DIR := hardware/qcom/bt
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
@@ -331,6 +331,15 @@ PRODUCT_COPY_FILES += \
 #FEATURE_OPENGLES_EXTENSION_PACK support string config file
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
+
+# Wearcore feature
+PRODUCT_COPY_FILES += \
+        frameworks/native/data/etc/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml \
+        frameworks/native/data/etc/android.hardware.audio.output.xml:system/etc/permissions/android.hardware.audio.output.xml \
+        frameworks/av/media/libstagefright/data/media_codecs_google_video_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_le.xml \
+        frameworks/native/data/etc/android.hardware.screen.portrait.xml:system/etc/permissions/android.hardware.screen.portrait.xml \
+        frameworks/native/data/etc/android.hardware.sensor.heartrate.xml:system/etc/permissions/android.hardware.sensor.heartrate.xml \
+        frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
 
 $(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
 
