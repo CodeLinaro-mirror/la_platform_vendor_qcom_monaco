@@ -425,31 +425,12 @@ include device/qcom/wlan/bengal/wlan.mk
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
-#include display makefiles
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/display-product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/display-board.mk)
 
-#include sensors makefiles
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
-
-#include diag and media makefiles
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/diag-product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/media-product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/media-external-product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/media-noship-product.mk)
-
-#include keymaster and qseecomd makefiles
-$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/keymaster_vendor_proprietary_board.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/keymaster_vendor_proprietary_product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/qseecomd_vendor_proprietary_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
 
 #include adsprpc makefiles
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/dspservices_vendor_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/adsprpc_system_product.mk)
 
 # include gps makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product.mk)
@@ -460,16 +441,11 @@ $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/gps-board.m
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/gps-system-board.mk)
 
 #include power makefiles
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/power-vendor-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
-$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/power-vendor-board.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk)
 
 #Enable vibrator packages
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_product.mk)
-
-#include kernel test makefile
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/kernel-tests-internal_vendor_board.mk)
 
 #Enable perf products if exiss
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)

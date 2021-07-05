@@ -185,6 +185,8 @@ endif
 # This is the End of BoardConfig.mk file.
 # Now, Pickup other split Board.mk files:
 #################################################################################
+-include vendor/qcom/defs/board-defs/system/*.mk
+-include vendor/qcom/defs/board-defs/vendor/*.mk
 
 BUILD_BROKEN_DUP_RULES := true
 TARGET_USES_64_BIT_BINDER := true
