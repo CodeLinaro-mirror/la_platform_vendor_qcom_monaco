@@ -217,7 +217,7 @@ $(call inherit-product-if-exists,vendor/google_clockwork/products/clockwork_serv
 # Target naming
 PRODUCT_NAME := monaco
 PRODUCT_DEVICE := monaco
-PRODUCT_BRAND := qti
+PRODUCT_BRAND := google
 PRODUCT_MODEL := Monaco for arm
 
 
