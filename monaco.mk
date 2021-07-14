@@ -54,8 +54,6 @@ CLOCKWORK_ENABLE_DEFAULT_CHARGING_SCREEN := true
 # Add Elements watch faces if not disabled
 CLOCKWORK_DISABLE_ELEMENTS_WATCHFACES := false
 CLOCKWORK_DISABLE_RETAIL_ATTRACT_LOOP := false
-# Enable clockwork sidekick service
-CLOCKWORK_ENABLE_SIDEKICK_GRAPHICS := true
 CLOCKWORK_ENABLE_SIDEKICK_WATCHFACES := true
 
 # Setting this flag to 'true' adds all telephony related packages listed
