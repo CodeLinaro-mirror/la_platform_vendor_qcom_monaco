@@ -66,6 +66,9 @@ CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN := false
 
+# Flag to be used to enable AONUtility hal
+TARGET_SUPPORTS_AON_UTILITY := true
+
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
      device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
