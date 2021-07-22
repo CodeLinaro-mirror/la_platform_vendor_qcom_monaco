@@ -4,9 +4,11 @@ BOARD_AVB_ENABLE := true
 # Default A/B configuration
 ENABLE_AB ?= false
 
+TARGET_USES_NQ_NFC := false
+TARGET_USES_AOSP_NFC := true
 
 # Enable Dynamic partition
-BOARD_DYNAMIC_PARTITION_ENABLE ?= true
+BOARD_DYNAMIC_PARTITION_ENABLE ?= false
 
 SHIPPING_API_LEVEL ?= 29
 ifeq ($(SHIPPING_API_LEVEL),29)
@@ -16,23 +18,83 @@ endif
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
 
+########## WEARABLES Specific Flags  #####################
+
+TARGET_SUPPORTS_WEARABLES := true
+
+# Flag to be used when applicable only for LW
+TARGET_SUPPORTS_WEAR_OS := true
+# todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
+TARGET_SUPPORTS_ANDROID_WEAR := true
+TARGET_SUPPORTS_WEAR_AON := true
+AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
+TARGET_SYSTEM_PROP := device/qcom/monaco/system.prop
+# Target supports smartPA
+WEARABLE_SUPPORTS_TFA_SMARTPA := true
+
+BOARD_COMMON_DIR := device/qcom/common
+BOARD_SEPOLICY_DIR := device/qcom/sepolicy
+BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
+BOARD_BT_DIR := hardware/qcom/bt
+BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
+DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
+BOARD_DISPLAY_HAL := hardware/qcom/display
+
+TARGET_EXCLUDES_DISPLAY_PP := true
+TARGET_EXCLUDES_MULTI_DISPLAY := true
+
+
+CLOCKWORK_DISABLE_GOOGLE_TTS := true
+INCLUDE_GOOGLE_SANS_FONT := false
+CLOCKWORK_ENABLE_HERO_ANGELSWORD_WATCHFACES :=
+CLOCKWORK_DISABLE_HANDWRITING := true
+CLOCKWORK_INCLUDE_OEM_SETUP :=
+CLOCKWORK_ENABLE_DEFAULT_CHARGING_SCREEN := true
+
+# Add Elements watch faces if not disabled
+CLOCKWORK_DISABLE_ELEMENTS_WATCHFACES := false
+CLOCKWORK_DISABLE_RETAIL_ATTRACT_LOOP := false
+# Enable clockwork sidekick service
+CLOCKWORK_ENABLE_SIDEKICK_GRAPHICS := true
+CLOCKWORK_ENABLE_SIDEKICK_WATCHFACES := true
+
+# Setting this flag to 'true' adds all telephony related packages listed
+# in 'device/google/clockwork/build/clockwork.mk' to PRODUCT_PACKAGES
+CLOCKWORK_ENABLE_TELEPHONY := true
+
+# Enable Traditional Watch Mode (TWM)
+#CLOCKWORK_ENABLE_TRADITIONAL_WATCH_MODE := true
+CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
+#For targets which donot support vulkan
+TARGET_NOT_SUPPORT_VULKAN := false
+
+# Support for new wear boot animation
+PRODUCT_COPY_FILES += \
+     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
+
+# Set logcat buffer size to 1Mb for userdebug and eng build
+ifneq (,$(filter eng userdebug, $(TARGET_BUILD_VARIANT)))
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.logd.size=1048576
+endif
+
+PRODUCT_PROPERTY_OVERRIDES += \
+  dalvik.vm.dex2oat-threads=4 \
+  dalvik.vm.boot-dex2oat-threads=4 \
+
+$(call inherit-product-if-exists, vendor/qcom/gpu/monaco/monaco-gpu-vendor.mk)
+############### End Wearables Specfic Flags ################
+
 ##############################Go configs###########################################
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
 
-# Enable DM file preopting to reduce first boot time
-PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
-PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
-
-DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
-
-DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay-go
 
 # Add Runtime Resource Overlay package
 PRODUCT_PACKAGES += \
@@ -44,14 +106,15 @@ PRODUCT_PACKAGES += \
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
-$(call inherit-product, build/target/product/go_defaults.mk)
-$(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
+
 #########################End of Go configs########################################
+
 
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
+$(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
 
-PRODUCT_BUILD_SYSTEM_IMAGE := false
+PRODUCT_BUILD_SYSTEM_IMAGE := true
 PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
 PRODUCT_BUILD_VENDOR_IMAGE := true
 PRODUCT_BUILD_PRODUCT_IMAGE := false
@@ -112,12 +175,7 @@ TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
-# privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
-PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
-
-$(call inherit-product, device/qcom/vendor-common/common.mk)
-
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+TARGET_DEFINES_DALVIK_HEAP := true
 
 # Temporary bring-up config -->
 PRODUCT_SUPPORTS_VERITY := false
@@ -125,20 +183,44 @@ PRODUCT_SUPPORTS_VERITY := false
 ###########
 PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapstartsize=8m \
-     dalvik.vm.heapsize=512m \
+     dalvik.vm.heapsize=128m \
      dalvik.vm.heaptargetutilization=0.75 \
-     dalvik.vm.heapminfree=512k \
+     dalvik.vm.heapminfree=6m \
      dalvik.vm.heapmaxfree=8m
+
+# Setting this flag to 'true' adds all telephony related packages listed
+# in 'device/google/clockwork/build/clockwork.mk' to PRODUCT_PACKAGES
+CLOCKWORK_ENABLE_TELEPHONY := true
+
+# Enable Android Pay.
+CLOCKWORK_ENABLE_TAPANDPAY := true
+CLOCKWORK_ENABLE_GOOGLEPARTNERSETUP := true
+
+TARGET_USES_AOSP := true
+TARGET_USES_AOSP_FOR_AUDIO := true
+TARGET_USES_QCOM_BSP := false
+ifeq ($(TARGET_USES_AOSP),true)
+TARGET_DISABLE_DASH := true
+endif
+
+# Audio configuration file
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
+
+$(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
+# List available watch ringtones in Settings->Sound->Watch ringtone option
+$(call inherit-product, device/google/clockwork/build/clockwork_ringtones.mk)
+# Add all supported software sudio codecs to PRODUCT_PACKAGES
+$(call inherit-product, device/google/clockwork/build/clockwork_audio.mk)
+# include clockwork-services, if present (for full-source PDK builds)
+$(call inherit-product-if-exists,vendor/google_clockwork/products/clockwork_services.mk)
+
 # Target naming
 PRODUCT_NAME := monaco
 PRODUCT_DEVICE := monaco
-PRODUCT_BRAND := qti
+PRODUCT_BRAND := google
 PRODUCT_MODEL := Monaco for arm
 
 
-TARGET_USES_AOSP := false
-TARGET_USES_AOSP_FOR_AUDIO := false
-TARGET_USES_QCOM_BSP := false
 
 #Binder size property
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -176,18 +258,30 @@ ifeq ($(TARGET_USES_5.4_KERNEL), true)
 TARGET_EXCLUDES_DISPLAY_PP := true
 endif
 
+#include sensors makefiles
+#$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
+#$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
+#$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
+#$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
+
+TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
+
+# media_profiles and media_codecs xmls for monaco
+ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
+PRODUCT_COPY_FILES += $(BOARD_COMMON_DIR)/media/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
+endif
+
 ###########
 # Target configurations
 
-QCOM_BOARD_PLATFORMS += bengal
+QCOM_BOARD_PLATFORMS += monaco
 
-TARGET_USES_QSSI := true
 
 #Default vendor image configuration
 ENABLE_VENDOR_IMAGE := true
 
 # default is nosdcard, S/W button enabled in resource
-PRODUCT_CHARACTERISTICS := nosdcard
+PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 BOARD_FRP_PARTITION_NAME := frp
 
@@ -218,7 +312,31 @@ PRODUCT_PACKAGES += \
 endif
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 
+
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+      ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
+
+PRODUCT_PROPERTY_OVERRIDES += \
+persist.vendor.qcom.bluetooth.soc=slate
+
+# Enable A2DP offload
+PRODUCT_PROPERTY_OVERRIDES += \
+ro.bluetooth.a2dp_offload.supported=true
+
+# Vendor property for enable A2DP offload
+PRODUCT_PROPERTY_OVERRIDES += \
+persist.bluetooth.a2dp_offload.disabled =false
+
+# A2DP offload DSP supported encoder list
+PRODUCT_PROPERTY_OVERRIDES += \
+persist.bluetooth.a2dp_offload.cap=sbc
+
 DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
+#DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    device/qcom/monaco/vendor_framework_compatibility_matrix.xml
 ifeq ($(ENABLE_AB), true)
 DEVICE_MANIFEST_FILE += device/qcom/monaco/manifest_ab.xml
 endif
@@ -236,10 +354,20 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
 
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service \
+# Wearcore feature
+PRODUCT_COPY_FILES += \
+        frameworks/native/data/etc/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml \
+        frameworks/native/data/etc/android.hardware.audio.output.xml:system/etc/permissions/android.hardware.audio.output.xml \
+        frameworks/av/media/libstagefright/data/media_codecs_google_video_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_le.xml \
+        frameworks/native/data/etc/android.hardware.screen.portrait.xml:system/etc/permissions/android.hardware.screen.portrait.xml \
+        frameworks/native/data/etc/android.hardware.sensor.heartrate.xml:system/etc/permissions/android.hardware.sensor.heartrate.xml \
+        frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
+
+# VB xml
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.verified_boot.xml:system/etc/permissions/android.software.verified_boot.xml
+
+$(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
 
 #
 # system prop for opengles version
@@ -250,8 +378,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
-# Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
+
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
@@ -261,11 +388,23 @@ PRODUCT_COPY_FILES += \
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
+TARGET_SUPPORT_SOTER := true
+TARGET_MOUNT_POINTS_SYMLINKS := false
+
+#set KMGK_USE_QTI_SERVICE to true to enable QTI KEYMASTER and GATEKEEPER HIDLs
+ifeq ($(ENABLE_VENDOR_IMAGE), true)
+KMGK_USE_QTI_SERVICE := true
+endif
+
 BOARD_VNDK_VERSION := current
 TARGET_MOUNT_POINTS_SYMLINKS := false
 
 PRODUCT_BOOT_JARS += telephony-ext
 PRODUCT_PACKAGES += telephony-ext
+
+# Enable telephpony ims feature
+PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 PRODUCT_BOOT_JARS += tcmiface
 
@@ -277,20 +416,56 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_zsl_mode=1
 
+# Enable qcrild and disable rild
+ENABLE_VENDOR_RIL_SERVICE := true
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts" \
 ro.crypto.allow_encrypt_override = true
 
+dex2oat_blacklist := ClockworkPlayAutoInstallConfig \
+                     ClockworkBugReportSender \
+                     PrebuiltBugleWearable \
+                     PrebuiltDeskClockMicroApp \
+                     TalkbackWearPrebuilt \
+                     TranslatePrebuiltWearable \
+                     VZMessages
+$(call add-product-dex-preopt-module-config,$(dex2oat_blacklist),disable)
+
+# diag-router
+TARGET_HAS_DIAG_ROUTER := true
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/bengal/wlan.mk
+include device/qcom/wlan/monaco/wlan.mk
+
 
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
-# TODO: Relocate the system product.mk files pickup into qssi lunch, once it is up.
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
+
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
+
+#include adsprpc makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)
+
+# include gps makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-system-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product-hal.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product-opensource.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/gps-board.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/gps-system-board.mk)
+
+#include power makefiles
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk)
+
+#Enable vibrator packages
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_product.mk)
+
+#Enable perf products if exiss
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
 ###################################################################################

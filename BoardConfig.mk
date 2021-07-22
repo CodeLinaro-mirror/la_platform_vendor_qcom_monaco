@@ -7,9 +7,8 @@ ifeq ($(SHIPPING_API_LEVEL),29)
    BOARD_SYSTEMSDK_VERSIONS := 29
 endif
 
-TARGET_BOARD_PLATFORM := bengal
-TARGET_BOOTLOADER_BOARD_NAME := bengal
-TARGET_BOARD_SUFFIX := _32go
+TARGET_BOARD_PLATFORM := monaco
+TARGET_BOOTLOADER_BOARD_NAME := monaco
 
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv8-a
@@ -25,7 +24,8 @@ TARGET_USES_UEFI := true
 TARGET_NO_KERNEL := false
 
 BOARD_PRESIL_BUILD := true
--include $(QCPATH)/common/bengal_32go/BoardConfigVendor.mk
+
+-include $(QCPATH)/common/monaco/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 
@@ -66,9 +66,8 @@ BOARD_USES_METADATA_PARTITION := true
 
 ### Dynamic partition Handling
 ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-    BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
-    BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
-    BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
+    BOARD_VENDORIMAGE_PARTITION_SIZE := 524288000
+    BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1287651328
     ifeq ($(ENABLE_AB), true)
         TARGET_NO_RECOVERY := true
         BOARD_USES_RECOVERY_AS_BOOT := true
@@ -113,11 +112,16 @@ endif
 TARGET_COPY_OUT_VENDOR := vendor
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 
+BOARD_HAVE_BLUETOOTH := true
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := \
+   device/google/clockwork/include/bluetooth \
+   $(BOARD_COMMON_DIR)
+
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x06000000
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 4939212390
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 1971322880
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_METADATAIMAGE_PARTITION_SIZE := 16777216
@@ -129,7 +133,7 @@ BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API := true
 
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 vmalloc=115M loop.max_part=7
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a98000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 vmalloc=115M loop.max_part=7 iptable_raw.raw_before_defrag=1 ip6table_raw.raw_before_defrag=1
 
 BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
@@ -153,9 +157,6 @@ TARGET_INIT_VENDOR_LIB := libinit_msm
 #Disable appended dtb.
 TARGET_KERNEL_APPEND_DTB := false
 TARGET_COMPILE_WITH_MSM_KERNEL := true
-
-#Enable PD locater/notifier
-TARGET_PD_SERVICE_ENABLED := true
 
 #Enable peripheral manager
 TARGET_PER_MGR_ENABLED := true
@@ -189,10 +190,8 @@ endif
 # This is the End of BoardConfig.mk file.
 # Now, Pickup other split Board.mk files:
 #################################################################################
-# TODO: Relocate the system Board.mk files pickup into qssi lunch, once it is up.
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
-#################################################################################
 
 BUILD_BROKEN_DUP_RULES := true
 TARGET_USES_64_BIT_BINDER := true
@@ -204,7 +203,7 @@ PMIC_QG_SUPPORT := true
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/bengal/BoardConfigWlan.mk
+include device/qcom/wlan/monaco/BoardConfigWlan.mk
 endif
 
 BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED
@@ -216,4 +215,4 @@ BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
-include device/qcom/sepolicy_vndr/SEPolicy.mk
+include device/qcom/sepolicy/SEPolicy.mk

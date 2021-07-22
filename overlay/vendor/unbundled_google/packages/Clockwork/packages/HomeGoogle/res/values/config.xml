@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- STOPSHIP: Investigate battery life and user experience of this feature. -->
+    <!-- True if dynamically changing the BLE priority mode is enabled. -->
+    <bool name="enable_ble_priority_mode_updates">true</bool>
+
+
+</resources>
