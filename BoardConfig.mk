@@ -114,10 +114,12 @@ endif
 TARGET_COPY_OUT_VENDOR := vendor
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 
+ifneq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
 BOARD_HAVE_BLUETOOTH := true
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := \
    device/google/clockwork/include/bluetooth \
    $(BOARD_COMMON_DIR)
+endif
 
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
@@ -197,6 +199,10 @@ endif
 #################################################################################
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
+ifeq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
+-include vendor/qcom/defs/board-defs/legacy/bt-commonsys-intf-legacy-board.mk
+-include vendor/qcom/defs/board-defs/legacy/bt-vendor-proprietary-board.mk
+endif
 
 BUILD_BROKEN_DUP_RULES := true
 TARGET_USES_64_BIT_BINDER := true

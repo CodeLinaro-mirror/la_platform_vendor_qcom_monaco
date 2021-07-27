@@ -346,6 +346,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
       ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
 
+TARGET_USE_WEAR_QC_BT_STACK := true
+
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.vendor.qcom.bluetooth.soc=slate
 
@@ -491,6 +493,14 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
 
 #include adsprpc makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)
+
+ifeq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
+#############include BT make files#################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-opensource-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
+###################################################################################
+endif
 
 # include gps makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product.mk)
