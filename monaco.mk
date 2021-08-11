@@ -60,6 +60,9 @@ CLOCKWORK_ENABLE_SIDEKICK_WATCHFACES := true
 # in 'device/google/clockwork/build/clockwork.mk' to PRODUCT_PACKAGES
 CLOCKWORK_ENABLE_TELEPHONY := true
 
+# Use 1P sysui
+CLOCKWORK_SYSUI_MODULE := ClockworkSysUiGoogle
+
 # Enable Traditional Watch Mode (TWM)
 #CLOCKWORK_ENABLE_TRADITIONAL_WATCH_MODE := true
 CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
