@@ -97,10 +97,6 @@ PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-# Add Runtime Resource Overlay package
-PRODUCT_PACKAGES += \
-    FrameworksResTargetGo
-
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
