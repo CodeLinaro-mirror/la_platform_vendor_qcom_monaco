@@ -65,8 +65,14 @@ fi
 if [ -d "vendor/google_clockwork" ]; then
                 sed -i 's/$(LOCAL_MODULE)\/$(LOCAL_MODULE)_signed.apk/$(LOCAL_MODULE).apk/' vendor/google_clockwork/apps/Android.mk
 fi
-
 fi
+
+if [ -d "disregard" ]; then
+    for name in `find disregard -name "Android.bp"`; do
+        ln -srf "device/qcom/common/stop_scan.bp" $name
+    done
+fi
+
 XCOMP64=`pwd`/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.8/bin
 if [ -d "$XCOMP64" ]; then
   XCOMP64_INPATH=$(echo "$PATH" | grep "$XCOMP64" | head -n1)
