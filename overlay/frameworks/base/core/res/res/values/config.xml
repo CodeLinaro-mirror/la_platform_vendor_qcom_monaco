@@ -48,12 +48,6 @@
          Any other values will have surprising consequences. -->
    <integer name="config_defaultUiModeType">6</integer>
 
-<!-- default window inset isRound property -->
-    <bool name="config_windowIsRound">true</bool>
-
-<!-- default window showCircularMask property -->
-    <bool name="config_windowShowCircularMask">true</bool>
-
 <!-- Ultrasound support for Mic/speaker path -->
 <!-- Whether the default microphone audio source supports near-ultrasound frequencies
      (range of 18 - 21 kHz). -->
