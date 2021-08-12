@@ -68,9 +68,12 @@ fi
 fi
 
 if [ -d "disregard" ]; then
-    for name in `find disregard -name "Android.bp"`; do
-        ln -srf "device/qcom/common/stop_scan.bp" $name
-    done
+     for stop_scan_path in `find device -name "stop_scan.bp"`; do
+         echo $stop_scan_path
+     done
+     for name in `find disregard -name "Android.bp"`; do
+         ln -srf $stop_scan_path $name
+     done
 fi
 
 XCOMP64=`pwd`/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.8/bin
