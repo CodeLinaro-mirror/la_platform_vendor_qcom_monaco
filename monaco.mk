@@ -289,6 +289,7 @@ BOARD_FRP_PARTITION_NAME := frp
 PRODUCT_PACKAGES += libGLES_android
 
 PRODUCT_PACKAGES += fs_config_files
+PRODUCT_PACKAGES += qpnp_pon.kl
 PRODUCT_PACKAGES += gpio-keys.kl
 PRODUCT_PACKAGES += libvolumelistener
 
