@@ -27,9 +27,6 @@
 #  IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
-if [ -d "vendor/google_clockwork" ]; then
-    rm -rf "vendor/google_clockwork"
-fi
 
 if [ ! -d "vendor/google_clockwork" ]; then
         if [ -d "vendor/pdk/platina" ]; then
@@ -60,11 +57,7 @@ if [ ! -d "vendor/google_clockwork" ]; then
                 unzip -q vendor/pdk/sdm429w/sdm429w-userdebug/platform/google-clockwork-service*.zip -d vendor
         elif [ -d "vendor/pdk/shiner" ]; then
                 unzip -q vendor/pdk/shiner/shiner-userdebug/platform/google-clockwork-service*.zip -d vendor
-fi
-
-if [ -d "vendor/google_clockwork" ]; then
-                sed -i 's/$(LOCAL_MODULE)\/$(LOCAL_MODULE)_signed.apk/$(LOCAL_MODULE).apk/' vendor/google_clockwork/apps/Android.mk
-fi
+        fi
 fi
 
 if [ -d "disregard" ]; then
