@@ -202,6 +202,8 @@ TARGET_USES_64_BIT_BINDER := true
 # Enable QG user space
 PMIC_QG_SUPPORT := true
 
+HAPTICS_OFFLOAD_SUPPORT := true
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
