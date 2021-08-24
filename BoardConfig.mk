@@ -208,8 +208,12 @@ HAPTICS_OFFLOAD_SUPPORT := true
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/monaco/BoardConfigWlan.mk
-endif
+ifneq ($(BOARD_WLAN_DIR), )
+   include $(BOARD_WLAN_DIR)/monaco/BoardConfigWlan.mk
+else
+   include device/qcom/wlan/monaco/BoardConfigWlan.mk
+endif # BOARD_WLAN_DIR
+endif # BOARD_HAS_QCOM_WLAN
 
 BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED
 BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
@@ -220,4 +224,9 @@ BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
-include device/qcom/sepolicy/SEPolicy.mk
+ifneq ($(BOARD_SEPOLICY_DIR), )
+   include $(BOARD_SEPOLICY_DIR)/SEPolicy.mk
+else
+   include device/qcom/sepolicy/SEPolicy.mk
+endif # BOARD_SEPOLICY_DIR
+

@@ -105,7 +105,11 @@ LOCAL_SDK_VERSION := current
 
 include $(BUILD_RRO_PACKAGE)
 
-include device/qcom/vendor-common/MergeConfig.mk
+ifneq ($(BOARD_VCOMMON_DIR), )
+   include $(BOARD_VCOMMON_DIR)/MergeConfig.mk
+else
+   include device/qcom/vendor-common/MergeConfig.mk
+endif # BOARD_VCOMMON_DIR
 
 #----------------------------------------------------------------------
 # Radio image
@@ -121,10 +125,20 @@ endif
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/monaco/AndroidBoardWlan.mk
-endif
+ifneq ($(BOARD_WLAN_DIR), )
+   include $(BOARD_WLAN_DIR)/monaco/AndroidBoardWlan.mk
+else
+   include device/qcom/wlan/monaco/AndroidBoardWlan.mk
+endif # BOARD_WLAN_DIR
+endif # BOARD_HAS_QCOM_WLAN
+
 
 #----------------------------------------------------------------------
 # Configs common to AndroidBoard.mk for all targets
 #----------------------------------------------------------------------
-include vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
+ifneq ($(BOARD_OPENSOURCE_DIR), )
+   include $(BOARD_OPENSOURCE_DIR)/core-utils/build/AndroidBoardCommon.mk
+else
+   include vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
+endif # BOARD_OPENSOURCE_DIR
+

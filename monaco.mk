@@ -36,9 +36,11 @@ BOARD_COMMON_DIR := device/qcom/common
 BOARD_SEPOLICY_DIR := device/qcom/sepolicy
 BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt
+BOARD_WLAN_DIR := device/qcom/wlan
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
+BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
 TARGET_EXCLUDES_DISPLAY_PP := true
 TARGET_EXCLUDES_MULTI_DISPLAY := true
@@ -210,7 +212,12 @@ TARGET_DISABLE_DASH := true
 endif
 
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
+ifneq ($(BOARD_OPENSOURCE_DIR), )
+   -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
+else
+   -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
+endif # BOARD_OPENSOURCE_DIR
+
 
 $(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
 # List available watch ringtones in Settings->Sound->Watch ringtone option
@@ -339,15 +346,23 @@ PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.cap=sbc
 
 DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
+
+ifneq ($(BOARD_OPENSOURCE_DIR), )
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
+    $(BOARD_OPENSOURCE_DIR)/core-utils/vendor_framework_compatibility_matrix.xml
+else
+    DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
     vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
+endif # BOARD_OPENSOURCE_DIR
+
 #DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     device/qcom/monaco/vendor_framework_compatibility_matrix.xml
 ifeq ($(ENABLE_AB), true)
 DEVICE_MANIFEST_FILE += device/qcom/monaco/manifest_ab.xml
 endif
-DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
+DEVICE_MATRIX_FILE   := $(BOARD_COMMON_DIR)/compatibility_matrix.xml
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
@@ -444,8 +459,11 @@ TARGET_HAS_DIAG_ROUTER := true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/monaco/wlan.mk
-
+ifneq ($(BOARD_WLAN_DIR), )
+   include $(BOARD_WLAN_DIR)/monaco/wlan.mk
+else
+   include device/qcom/wlan/monaco/wlan.mk
+endif # BOARD_WLAN_DIR
 
 ###################################################################################
 # This is the End of target.mk file.
