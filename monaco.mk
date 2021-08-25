@@ -202,7 +202,8 @@ CLOCKWORK_ENABLE_TAPANDPAY := true
 CLOCKWORK_ENABLE_GOOGLEPARTNERSETUP := true
 
 # Enable Clockwork Display offload service
-CLOCKWORK_ENABLE_DISPLAY_OFFLOAD := true
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    config.enable_display_offload=1
 
 TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := true
