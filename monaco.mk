@@ -36,9 +36,11 @@ BOARD_COMMON_DIR := device/qcom/common
 BOARD_SEPOLICY_DIR := device/qcom/sepolicy
 BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt
+BOARD_WLAN_DIR := device/qcom/wlan
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
+BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
 TARGET_EXCLUDES_DISPLAY_PP := true
 TARGET_EXCLUDES_MULTI_DISPLAY := true
@@ -54,19 +56,26 @@ CLOCKWORK_ENABLE_DEFAULT_CHARGING_SCREEN := true
 # Add Elements watch faces if not disabled
 CLOCKWORK_DISABLE_ELEMENTS_WATCHFACES := false
 CLOCKWORK_DISABLE_RETAIL_ATTRACT_LOOP := false
-# Enable clockwork sidekick service
-CLOCKWORK_ENABLE_SIDEKICK_GRAPHICS := true
 CLOCKWORK_ENABLE_SIDEKICK_WATCHFACES := true
 
 # Setting this flag to 'true' adds all telephony related packages listed
 # in 'device/google/clockwork/build/clockwork.mk' to PRODUCT_PACKAGES
 CLOCKWORK_ENABLE_TELEPHONY := true
 
+# Use 1P sysui
+CLOCKWORK_SYSUI_MODULE := ClockworkSysUiGoogle
+
 # Enable Traditional Watch Mode (TWM)
 #CLOCKWORK_ENABLE_TRADITIONAL_WATCH_MODE := true
 CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN := false
+
+# Flag to be used to enable AONUtility hal
+TARGET_SUPPORTS_AON_UTILITY := true
+
+# Flag to enable DisplayOffload hal
+TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
@@ -95,10 +104,6 @@ TARGET_HAS_LOW_RAM := true
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
-
-# Add Runtime Resource Overlay package
-PRODUCT_PACKAGES += \
-    FrameworksResTargetGo
 
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
@@ -196,6 +201,9 @@ CLOCKWORK_ENABLE_TELEPHONY := true
 CLOCKWORK_ENABLE_TAPANDPAY := true
 CLOCKWORK_ENABLE_GOOGLEPARTNERSETUP := true
 
+# Enable Clockwork Display offload service
+CLOCKWORK_ENABLE_DISPLAY_OFFLOAD := true
+
 TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := true
 TARGET_USES_QCOM_BSP := false
@@ -204,7 +212,12 @@ TARGET_DISABLE_DASH := true
 endif
 
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
+ifneq ($(BOARD_OPENSOURCE_DIR), )
+   -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
+else
+   -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
+endif # BOARD_OPENSOURCE_DIR
+
 
 $(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
 # List available watch ringtones in Settings->Sound->Watch ringtone option
@@ -289,6 +302,7 @@ BOARD_FRP_PARTITION_NAME := frp
 PRODUCT_PACKAGES += libGLES_android
 
 PRODUCT_PACKAGES += fs_config_files
+PRODUCT_PACKAGES += qpnp_pon.kl
 PRODUCT_PACKAGES += gpio-keys.kl
 PRODUCT_PACKAGES += libvolumelistener
 
@@ -332,15 +346,23 @@ PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.cap=sbc
 
 DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
+
+ifneq ($(BOARD_OPENSOURCE_DIR), )
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
+    $(BOARD_OPENSOURCE_DIR)/core-utils/vendor_framework_compatibility_matrix.xml
+else
+    DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
     vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
+endif # BOARD_OPENSOURCE_DIR
+
 #DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     device/qcom/monaco/vendor_framework_compatibility_matrix.xml
 ifeq ($(ENABLE_AB), true)
 DEVICE_MANIFEST_FILE += device/qcom/monaco/manifest_ab.xml
 endif
-DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
+DEVICE_MATRIX_FILE   := $(BOARD_COMMON_DIR)/compatibility_matrix.xml
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
@@ -437,8 +459,11 @@ TARGET_HAS_DIAG_ROUTER := true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/monaco/wlan.mk
-
+ifneq ($(BOARD_WLAN_DIR), )
+   include $(BOARD_WLAN_DIR)/monaco/wlan.mk
+else
+   include device/qcom/wlan/monaco/wlan.mk
+endif # BOARD_WLAN_DIR
 
 ###################################################################################
 # This is the End of target.mk file.
