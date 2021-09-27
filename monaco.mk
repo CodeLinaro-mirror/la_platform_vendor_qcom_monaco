@@ -408,7 +408,7 @@ $(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-h
 # 196609 is decimal for 0x30001 to report version 3.1
 # 196610 is decimal for 0x30002 to report version 3.2
 PRODUCT_PROPERTY_OVERRIDES  += \
-    ro.opengles.version=196610
+    ro.opengles.version=196609
 
 
 
