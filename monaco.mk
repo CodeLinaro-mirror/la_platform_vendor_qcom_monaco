@@ -108,6 +108,10 @@ PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors@2.0-ScopedWakelock
+
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
