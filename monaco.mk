@@ -108,6 +108,10 @@ PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors@2.0-ScopedWakelock
+
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
@@ -202,7 +206,8 @@ CLOCKWORK_ENABLE_TAPANDPAY := true
 CLOCKWORK_ENABLE_GOOGLEPARTNERSETUP := true
 
 # Enable Clockwork Display offload service
-CLOCKWORK_ENABLE_DISPLAY_OFFLOAD := true
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    config.enable_display_offload=1
 
 TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := true
