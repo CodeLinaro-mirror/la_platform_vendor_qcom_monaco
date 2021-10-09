@@ -52,4 +52,6 @@
 <!-- Whether the default microphone audio source supports near-ultrasound frequencies
      (range of 18 - 21 kHz). -->
     <bool name="config_supportMicNearUltrasound">false</bool>
+
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.27</item>
 </resources>
