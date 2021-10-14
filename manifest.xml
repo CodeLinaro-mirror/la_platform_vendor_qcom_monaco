@@ -284,6 +284,15 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
    </hal>
+   <hal format="hidl">
+        <name>vendor.qti.data.factory</name>
+        <transport>hwbinder</transport>
+        <version>2.3</version>
+        <interface>
+            <name>IFactory</name>
+            <instance>default</instance>
+        </interface>
+   </hal>
     <!-- audio HAL extension service -->
     <hal format="hidl">
         <name>vendor.qti.hardware.audiohalext</name>
@@ -571,4 +580,18 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
      </hal>
+    <!-- Power State HAL -->
+    <hal format="hidl">
+        <name>vendor.qti.hardware.powerstateservice</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IPowerStateService</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IPowerStateUtility</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
 </manifest>

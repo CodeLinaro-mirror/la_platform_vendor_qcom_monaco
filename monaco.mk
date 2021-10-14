@@ -77,6 +77,12 @@ TARGET_SUPPORTS_AON_UTILITY := true
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
+# Flag to enable DeepSleep
+TARGET_SUPPORTS_DS := true
+
+# Flag to enable Hibernate
+TARGET_SUPPORTS_S2D := true
+
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
      device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
@@ -107,6 +113,10 @@ PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
+
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors@2.0-ScopedWakelock
 
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
@@ -398,7 +408,7 @@ $(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-h
 # 196609 is decimal for 0x30001 to report version 3.1
 # 196610 is decimal for 0x30002 to report version 3.2
 PRODUCT_PROPERTY_OVERRIDES  += \
-    ro.opengles.version=196610
+    ro.opengles.version=196609
 
 
 
