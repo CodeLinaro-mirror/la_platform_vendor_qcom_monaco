@@ -346,7 +346,7 @@ DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
       ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
 
-TARGET_USE_WEAR_QC_BT_STACK := true
+TARGET_USE_WEAR_QC_BT_STACK := false
 
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.vendor.qcom.bluetooth.soc=slate
