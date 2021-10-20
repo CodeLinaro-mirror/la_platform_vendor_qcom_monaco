@@ -465,6 +465,10 @@ dex2oat_blacklist := ClockworkPlayAutoInstallConfig \
                      VZMessages
 $(call add-product-dex-preopt-module-config,$(dex2oat_blacklist),disable)
 
+PRODUCT_PACKAGES += slate-spi.idc
+PRODUCT_COPY_FILES += \
+		 device/qcom/monaco/slate-spi.idc:system/usr/idc/slate-spi.idc
+
 # diag-router
 TARGET_HAS_DIAG_ROUTER := true
 
