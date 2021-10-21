@@ -74,6 +74,9 @@ TARGET_NOT_SUPPORT_VULKAN := false
 # Flag to be used to enable AONUtility hal
 TARGET_SUPPORTS_AON_UTILITY := true
 
+# Flag to be used to enable sidekick metrics feature
+TARGET_SUPPORTS_SIDEKICK_METRICS := true
+
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
