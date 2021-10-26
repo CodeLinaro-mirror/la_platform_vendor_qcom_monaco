@@ -5,7 +5,7 @@ BOARD_AVB_ENABLE := true
 ENABLE_AB ?= false
 
 TARGET_USES_NQ_NFC := false
-TARGET_USES_AOSP_NFC := true
+TARGET_USES_AOSP_NFC := false
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= false
