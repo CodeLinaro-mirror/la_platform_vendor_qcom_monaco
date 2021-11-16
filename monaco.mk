@@ -80,6 +80,12 @@ TARGET_SUPPORTS_SIDEKICK_METRICS := true
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
+# Flag to be used to enable WristOrientation hal
+TARGET_SUPPORTS_WRIST_ORIENTATION := true
+# Enable wrist orientation
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    config.enable_wristorientation=1
+
 # Flag to enable DeepSleep
 TARGET_SUPPORTS_DS := true
 
