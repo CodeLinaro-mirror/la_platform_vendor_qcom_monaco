@@ -169,17 +169,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- AONUtility hal -->
-    <hal format="hidl">
-        <name>vendor.qti.hardware.aonutility</name>
-        <transport>hwbinder</transport>
-        <impl level="generic"></impl>
-        <version>1.0</version>
-        <interface>
-            <name>IAONUtility</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
     <!-- SidekickMetrics hal -->
     <hal format="hidl">
         <name>vendor.qti.hardware.sidekickmetrics</name>
