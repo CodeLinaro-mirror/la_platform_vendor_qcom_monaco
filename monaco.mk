@@ -94,7 +94,8 @@ TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
 
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
-     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
+     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip \
+     $(BOARD_COMMON_DIR)/ssohal/metric_sensors_list.txt:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/metric_sensors_list.txt
 
 # Set logcat buffer size to 1Mb for userdebug and eng build
 ifneq (,$(filter eng userdebug, $(TARGET_BUILD_VARIANT)))
