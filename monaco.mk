@@ -5,7 +5,7 @@ BOARD_AVB_ENABLE := true
 ENABLE_AB ?= false
 
 TARGET_USES_NQ_NFC := false
-TARGET_USES_AOSP_NFC := true
+TARGET_USES_AOSP_NFC := false
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= false
@@ -74,6 +74,9 @@ TARGET_NOT_SUPPORT_VULKAN := false
 # Flag to be used to enable AONUtility hal
 TARGET_SUPPORTS_AON_UTILITY := true
 
+# Flag to be used to enable sidekick metrics feature
+TARGET_SUPPORTS_SIDEKICK_METRICS := true
+
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
@@ -82,6 +85,12 @@ TARGET_SUPPORTS_DS := true
 
 # Flag to enable Hibernate
 TARGET_SUPPORTS_S2D := true
+
+# Flag to enable Hibernation restore from ABL
+TARGET_HIBERNATION_INSECURE_ENABLE := true
+
+#Flag to enable arm mode switch in ABL Hibernation restore path
+TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
 
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
@@ -117,6 +126,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.sensors@2.1-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
+
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
+#Enable WearQSTA
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
+#WearQSTA Wakelock by default disabled
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
 
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
@@ -212,8 +227,7 @@ CLOCKWORK_ENABLE_TAPANDPAY := true
 CLOCKWORK_ENABLE_GOOGLEPARTNERSETUP := true
 
 # Enable Clockwork Display offload service
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    config.enable_display_offload=1
+CLOCKWORK_ENABLE_DISPLAY_OFFLOAD := true
 
 TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := true
@@ -341,6 +355,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
       ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
 
+TARGET_USE_WEAR_QC_BT_STACK := false
+
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.vendor.qcom.bluetooth.soc=slate
 
@@ -460,6 +476,10 @@ dex2oat_blacklist := ClockworkPlayAutoInstallConfig \
                      VZMessages
 $(call add-product-dex-preopt-module-config,$(dex2oat_blacklist),disable)
 
+PRODUCT_PACKAGES += slate-spi.idc
+PRODUCT_COPY_FILES += \
+		 device/qcom/monaco/slate-spi.idc:system/usr/idc/slate-spi.idc
+
 # diag-router
 TARGET_HAS_DIAG_ROUTER := true
 
@@ -482,6 +502,16 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
 
 #include adsprpc makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)
+
+
+#############include BT make files#################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-opensource-product.mk)
+ifeq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
+endif
+###################################################################################
+
 
 # include gps makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product.mk)
