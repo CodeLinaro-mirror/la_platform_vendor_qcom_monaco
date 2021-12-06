@@ -38,7 +38,6 @@ BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt
 BOARD_WLAN_DIR := device/qcom/wlan
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
-DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
@@ -150,6 +149,8 @@ PRODUCT_PACKAGES += disable_configstore
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
 $(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
+
+DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay
 
 PRODUCT_BUILD_SYSTEM_IMAGE := true
 PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
