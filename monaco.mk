@@ -5,7 +5,7 @@ BOARD_AVB_ENABLE := true
 ENABLE_AB ?= false
 
 TARGET_USES_NQ_NFC := false
-TARGET_USES_AOSP_NFC := true
+TARGET_USES_AOSP_NFC := false
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= false
@@ -38,7 +38,6 @@ BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt
 BOARD_WLAN_DIR := device/qcom/wlan
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
-DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
@@ -74,8 +73,17 @@ TARGET_NOT_SUPPORT_VULKAN := false
 # Flag to be used to enable AONUtility hal
 TARGET_SUPPORTS_AON_UTILITY := true
 
+# Flag to be used to enable sidekick metrics feature
+TARGET_SUPPORTS_SIDEKICK_METRICS := true
+
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
+
+# Flag to be used to enable WristOrientation hal
+TARGET_SUPPORTS_WRIST_ORIENTATION := true
+# Enable wrist orientation
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    config.enable_wristorientation=1
 
 # Flag to enable DeepSleep
 TARGET_SUPPORTS_DS := true
@@ -83,9 +91,16 @@ TARGET_SUPPORTS_DS := true
 # Flag to enable Hibernate
 TARGET_SUPPORTS_S2D := true
 
+# Flag to enable Hibernation restore from ABL
+TARGET_HIBERNATION_INSECURE_ENABLE := true
+
+#Flag to enable arm mode switch in ABL Hibernation restore path
+TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
+
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
-     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
+     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip \
+     $(BOARD_COMMON_DIR)/ssohal/metric_sensors_list.txt:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/metric_sensors_list.txt
 
 # Set logcat buffer size to 1Mb for userdebug and eng build
 ifneq (,$(filter eng userdebug, $(TARGET_BUILD_VARIANT)))
@@ -118,6 +133,12 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.1-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
 
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
+#Enable WearQSTA
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
+#WearQSTA Wakelock by default disabled
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
+
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
@@ -128,6 +149,8 @@ PRODUCT_PACKAGES += disable_configstore
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
 $(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
+
+DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay
 
 PRODUCT_BUILD_SYSTEM_IMAGE := true
 PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
@@ -340,6 +363,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
       ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
 
+TARGET_USE_WEAR_QC_BT_STACK := false
+
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.vendor.qcom.bluetooth.soc=slate
 
@@ -381,10 +406,6 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
 # MIDI feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
-
-#FEATURE_OPENGLES_EXTENSION_PACK support string config file
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
 
 # Wearcore feature
 PRODUCT_COPY_FILES += \
@@ -463,6 +484,10 @@ dex2oat_blacklist := ClockworkPlayAutoInstallConfig \
                      VZMessages
 $(call add-product-dex-preopt-module-config,$(dex2oat_blacklist),disable)
 
+PRODUCT_PACKAGES += slate-spi.idc
+PRODUCT_COPY_FILES += \
+		 device/qcom/monaco/slate-spi.idc:system/usr/idc/slate-spi.idc
+
 # diag-router
 TARGET_HAS_DIAG_ROUTER := true
 
@@ -485,6 +510,16 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
 
 #include adsprpc makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)
+
+
+#############include BT make files#################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-opensource-product.mk)
+ifeq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
+endif
+###################################################################################
+
 
 # include gps makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/gps-product.mk)

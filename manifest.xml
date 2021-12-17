@@ -132,6 +132,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
        <interface>
            <name>ISecureElement</name>
            <instance>SIM1</instance>
+           <instance>eSE1</instance>
        </interface>
     </hal>
     <!-- QSEECom HAL service -->
@@ -158,14 +159,23 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- AONUtility hal -->
+    <!-- esepowermanager -->
     <hal format="hidl">
-        <name>vendor.qti.hardware.aonutility</name>
+        <name>vendor.qti.esepowermanager</name>
         <transport>hwbinder</transport>
-        <impl level="generic"></impl>
-        <version>1.0</version>
+        <version>1.1</version>
         <interface>
-            <name>IAONUtility</name>
+            <name>IEsePowerManager</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <!-- SidekickMetrics hal -->
+    <hal format="hidl">
+        <name>vendor.qti.hardware.sidekickmetrics</name>
+        <transport>hwbinder</transport>
+         <version>1.0</version>
+            <interface>
+            <name>ISidekickMetrics</name>
             <instance>default</instance>
         </interface>
     </hal>
@@ -244,16 +254,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <fqname>@1.3::IDrmFactory/clearkey</fqname>
         <fqname>@1.3::ICryptoFactory/widevine</fqname>
         <fqname>@1.3::IDrmFactory/widevine</fqname>
-    </hal>
-    <!-- SensorCal HAL service -->
-    <hal format="hidl">
-        <name>vendor.qti.hardware.sensorscalibrate</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>ISensorsCalibrate</name>
-            <instance>default</instance>
-        </interface>
     </hal>
    <!-- Tether Offload -->
    <hal format="hidl">
@@ -434,7 +434,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <hal format="hidl">
          <name>vendor.qti.hardware.perf</name>
          <transport>hwbinder</transport>
-         <version>2.0</version>
+         <version>2.2</version>
          <interface>
              <name>IPerf</name>
              <instance>default</instance>
@@ -484,7 +484,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <hal format="hidl">
         <name>vendor.qti.hardware.bluetooth_audio</name>
         <transport>hwbinder</transport>
-        <version>2.0</version>
+        <version>2.1</version>
         <interface>
             <name>IBluetoothAudioProvidersFactory</name>
             <instance>default</instance>
@@ -502,7 +502,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <hal format="hidl">
         <name>vendor.qti.hardware.btconfigstore</name>
         <transport>hwbinder</transport>
-        <version>1.0</version>
+        <version>2.0</version>
         <interface>
             <name>IBTConfigStore</name>
             <instance>default</instance>
