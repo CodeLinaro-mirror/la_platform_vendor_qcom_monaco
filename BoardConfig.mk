@@ -3,9 +3,7 @@
 # Product-specific compile-time definitions.
 #
 
-ifeq ($(SHIPPING_API_LEVEL),29)
-   BOARD_SYSTEMSDK_VERSIONS := 29
-endif
+BOARD_SYSTEMSDK_VERSIONS := $(SHIPPING_API_LEVEL)
 
 TARGET_BOARD_PLATFORM := monaco
 TARGET_BOOTLOADER_BOARD_NAME := monaco
@@ -66,30 +64,25 @@ endif
 
 BOARD_USES_METADATA_PARTITION := true
 
+# Product partition support
+  TARGET_COPY_OUT_PRODUCT := product
+  BOARD_USES_PRODUCTIMAGE := true
+  BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+  # System_ext support
+  TARGET_COPY_OUT_SYSTEM_EXT := system_ext
+  BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+
 ### Dynamic partition Handling
-ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-    BOARD_VENDORIMAGE_PARTITION_SIZE := 524288000
-    BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1287651328
-    ifeq ($(ENABLE_AB), true)
-        TARGET_NO_RECOVERY := true
-        BOARD_USES_RECOVERY_AS_BOOT := true
-        TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_AB_variant.fstab
-        BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
-    else
-        BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x04000000
-        TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_non-AB_variant.fstab
-        ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
-            # Enable DTBO for recovery image
-            BOARD_INCLUDE_RECOVERY_DTBO := true
-        endif
-    endif
-else
 # Define the Dynamic Partition sizes and groups.
-    ifeq ($(ENABLE_AB), true)
-        BOARD_SUPER_PARTITION_SIZE := 12884901888
+     ifeq ($(ENABLE_AB), true)
+      ifeq ($(ENABLE_VIRTUAL_AB), true)
+        BOARD_SUPER_PARTITION_SIZE := 2147483648
         TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_AB_dynamic_partition.fstab
+       else
+         BOARD_SUPER_PARTITION_SIZE := 4096000000
+       endif
     else
-        BOARD_SUPER_PARTITION_SIZE := 4294967296
+        BOARD_SUPER_PARTITION_SIZE := 2048000000
         TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_non-AB_dynamic_partition.fstab
     endif
     ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
@@ -97,11 +90,12 @@ else
         BOARD_INCLUDE_RECOVERY_DTBO := true
     endif
     BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 4290772992
-    BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor
+    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1979711488
+    BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor system product system_ext
     BOARD_EXT4_SHARE_DUP_BLOCKS := true
     BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x03000000
-endif
+
+### Dynamic partition Handling
 
 #Enable compilation of oem-extensions to recovery
 #These need to be explicitly
@@ -170,10 +164,11 @@ TARGET_PER_MGR_ENABLED := true
 
 # Enable dex pre-opt to speed up initial boot
 ifeq ($(HOST_OS),linux)
-    ifeq ($(WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY),)
-        WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
-        ifneq ($(TARGET_BUILD_VARIANT),user)
-            # Retain classes.dex in APK's for non-user builds
+    ifeq ($(WITH_DEXPREOPT),)
+    WITH_DEXPREOPT := true
+    WITH_DEXPREOPT_PIC := true
+    ifneq ($(TARGET_BUILD_VARIANT),user)
+           # Retain classes.dex in APK's for non-user builds
             DEX_PREOPT_DEFAULT := nostripping
         endif
     endif
@@ -184,6 +179,13 @@ ADD_RADIO_FILES := true
 
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
+
+#namespace definition for librecovery_updater
+#differentiate legacy 'sg' or 'bsg' 'non-ufs' framework
+SOONG_CONFIG_NAMESPACES += ufsbsg
+
+SOONG_CONFIG_ufsbsg += ufsframework
+SOONG_CONFIG_ufsbsg_ufsframework := non_ufs
 
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     ifeq (,$(findstring perf_defconfig, $(KERNEL_DEFCONFIG)))
