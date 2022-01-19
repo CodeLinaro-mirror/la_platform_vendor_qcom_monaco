@@ -1,22 +1,5 @@
-# Enable AVB 2.0
-BOARD_AVB_ENABLE := true
 
-# Default A/B configuration
-ENABLE_AB ?= false
-
-TARGET_USES_NQ_NFC := false
-TARGET_USES_AOSP_NFC := false
-
-# Enable Dynamic partition
-BOARD_DYNAMIC_PARTITION_ENABLE ?= false
-
-SHIPPING_API_LEVEL ?= 29
-ifeq ($(SHIPPING_API_LEVEL),29)
-   PRODUCT_SHIPPING_API_LEVEL := 29
-endif
-
-# Temporary bring-up config -->
-ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_DUP_RULES := true
 
 ########## WEARABLES Specific Flags  #####################
 
@@ -38,7 +21,6 @@ BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt
 BOARD_WLAN_DIR := device/qcom/wlan
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
-DEVICE_PACKAGE_OVERLAYS := device/qcom/monaco/overlay
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
@@ -80,6 +62,12 @@ TARGET_SUPPORTS_SIDEKICK_METRICS := true
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
+# Flag to be used to enable WristOrientation hal
+TARGET_SUPPORTS_WRIST_ORIENTATION := true
+# Enable wrist orientation
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    config.enable_wristorientation=1
+
 # Flag to enable DeepSleep
 TARGET_SUPPORTS_DS := true
 
@@ -94,7 +82,8 @@ TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
 
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
-     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip
+     device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip \
+     $(BOARD_COMMON_DIR)/ssohal/metric_sensors_list.txt:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/metric_sensors_list.txt
 
 # Set logcat buffer size to 1Mb for userdebug and eng build
 ifneq (,$(filter eng userdebug, $(TARGET_BUILD_VARIANT)))
@@ -144,31 +133,78 @@ PRODUCT_PACKAGES += disable_configstore
 # "non-system" images (that we support).
 $(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
 
-PRODUCT_BUILD_SYSTEM_IMAGE := true
-PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
-PRODUCT_BUILD_VENDOR_IMAGE := true
-PRODUCT_BUILD_PRODUCT_IMAGE := false
-PRODUCT_BUILD_PRODUCT_SERVICES_IMAGE := false
-PRODUCT_BUILD_ODM_IMAGE := false
+# Temporary bring-up config -->
+ALLOW_MISSING_DEPENDENCIES := true
+# Enable AVB 2.0
+BOARD_AVB_ENABLE := true
+
+# Default A/B configuration
+ENABLE_AB := true
+
+# Enable virtual-ab by default
+ENABLE_VIRTUAL_AB := true
+$(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
+
+ifeq ($(ENABLE_VIRTUAL_AB), true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+endif
+
+TARGET_USES_NQ_NFC := false
+TARGET_USES_AOSP_NFC := true
+
+# Enable Dynamic partition
+BOARD_DYNAMIC_PARTITION_ENABLE ?= true
+
+# Set API Level for R
+SHIPPING_API_LEVEL ?= 30
+PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
+
+
+
+
+#Suppot to compile recovery without msm headers
+TARGET_HAS_GENERIC_KERNEL_HEADERS := true
+
+#Include mainline components
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := true
+
+#Enable product partition Native I/F. It is automatically set to current if
+#the shipping API level for the target is greater than 29
+PRODUCT_PRODUCT_VNDK_VERSION := current
+
+#Enable product partition Java I/F. It is automatically set to true if
+#the shipping API level for the target is greater than 29
+PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE := true
+
+ifeq ($(ENABLE_AB), true)
+PRODUCT_BUILD_CACHE_IMAGE := false
+
+else
 PRODUCT_BUILD_CACHE_IMAGE := true
+endif
 PRODUCT_BUILD_RAMDISK_IMAGE := true
 PRODUCT_BUILD_USERDATA_IMAGE := true
 
-TARGET_SKIP_OTA_PACKAGE := true
-
-BUILD_BROKEN_DUP_RULES := true
-
-ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-# Enable chain partition for system, to facilitate system-only OTA in Treble.
-BOARD_AVB_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX := 0
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-else
+ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+# Enable product partition
+PRODUCT_BUILD_PRODUCT_IMAGE := true
+# Enable System_ext
+PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
+
+
 PRODUCT_PACKAGES += fastbootd
 # Add default implementation of fastboot HAL.
 PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
+
+# enable vbmeta_system
+BOARD_AVB_VBMETA_SYSTEM := system product system_ext
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+$(call inherit-product, build/make/target/product/gsi_keys.mk)
+endif
 # f2fs utilities
 PRODUCT_PACKAGES += \
  sg_write_buffer \
@@ -191,13 +227,9 @@ PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition.qti:$(TARGET_COPY
 else
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 endif
-BOARD_AVB_VBMETA_SYSTEM := system
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-$(call inherit-product, build/make/target/product/gsi_keys.mk)
-endif
+
+#fstab.qcom
+PRODUCT_PACKAGES += fstab.qcom
 
 BOARD_HAVE_BLUETOOTH := false
 BOARD_HAVE_QCOM_FM := false
@@ -336,9 +368,9 @@ ifeq ($(ENABLE_AB), true)
 PRODUCT_PACKAGES += update_engine \
     update_engine_client \
     update_verifier \
-    bootctrl.bengal \
-    android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
+    android.hardware.boot@1.1-impl-qti \
+    android.hardware.boot@1.1-impl-qti.recovery \
+    android.hardware.boot@1.1-service
 
 PRODUCT_HOST_PACKAGES += \
     brillo_update_payload
