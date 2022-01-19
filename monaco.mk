@@ -1,5 +1,4 @@
 
-TARGET_SKIP_OTA_PACKAGE := true
 BUILD_BROKEN_DUP_RULES := true
 
 ########## WEARABLES Specific Flags  #####################
