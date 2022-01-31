@@ -490,6 +490,9 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_BOOT_JARS += tcmiface
 
+#Charger
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/qbg_coproc_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
+
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.enableadvancedscan=true
