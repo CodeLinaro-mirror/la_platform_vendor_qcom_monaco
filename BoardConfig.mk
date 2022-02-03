@@ -24,6 +24,7 @@ TARGET_NO_KERNEL := false
 BOARD_PRESIL_BUILD := true
 
 -include $(QCPATH)/common/monaco/BoardConfigVendor.mk
+include device/google/clockwork/build/ClockworkBoardConfig.mk
 
 SECTOOLS_SECURITY_PROFILE := $(QCPATH)/securemsm/security_profiles/atherton_tz_security_profile.xml
 USESECTOOLV2 := true
