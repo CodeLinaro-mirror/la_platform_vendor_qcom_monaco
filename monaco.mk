@@ -27,6 +27,7 @@ BOARD_VCOMMON_DIR := device/qcom/vendor-common
 TARGET_EXCLUDES_DISPLAY_PP := true
 TARGET_EXCLUDES_MULTI_DISPLAY := true
 
+DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay
 
 CLOCKWORK_DISABLE_GOOGLE_TTS := true
 INCLUDE_GOOGLE_SANS_FONT := false
@@ -102,7 +103,9 @@ $(call inherit-product-if-exists, vendor/qcom/gpu/monaco/monaco-gpu-vendor.mk)
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
-
+#target specific runtime prop for qspm
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.qspm.enable=true
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
@@ -563,3 +566,6 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_
 #Enable perf products if exiss
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
 ###################################################################################
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ro.vendor.qc_aon_presence = 1
