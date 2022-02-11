@@ -142,10 +142,10 @@ ALLOW_MISSING_DEPENDENCIES := true
 BOARD_AVB_ENABLE := true
 
 # Default A/B configuration
-ENABLE_AB := true
+ENABLE_AB := false
 
 # Enable virtual-ab by default
-ENABLE_VIRTUAL_AB := true
+ENABLE_VIRTUAL_AB := false
 $(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
