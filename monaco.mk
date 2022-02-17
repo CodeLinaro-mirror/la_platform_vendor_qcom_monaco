@@ -81,6 +81,10 @@ TARGET_HIBERNATION_INSECURE_ENABLE := true
 #Flag to enable arm mode switch in ABL Hibernation restore path
 TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
 
+# Enable incremental fs
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.incremental.enable=yes
+
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
      device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip \
