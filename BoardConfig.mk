@@ -101,9 +101,7 @@ BOARD_USES_METADATA_PARTITION := true
 #Enable compilation of oem-extensions to recovery
 #These need to be explicitly
 ifneq ($(AB_OTA_UPDATER),true)
-    ifneq ($(TARGET_USES_5.4_KERNEL), true)
     TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
-    endif
 endif
 
 TARGET_COPY_OUT_VENDOR := vendor
