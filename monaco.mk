@@ -5,6 +5,9 @@ BUILD_BROKEN_DUP_RULES := true
 
 TARGET_SUPPORTS_WEARABLES := true
 
+TARGET_BOARD_PLATFORM := monaco
+QC_PROP_ROOT := vendor/qcom/proprietary
+QC_PATH := vendor/qcom/proprietary
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
 # todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
