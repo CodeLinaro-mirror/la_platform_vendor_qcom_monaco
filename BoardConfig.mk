@@ -24,6 +24,7 @@ TARGET_NO_KERNEL := false
 BOARD_PRESIL_BUILD := true
 
 -include $(QCPATH)/common/monaco/BoardConfigVendor.mk
+include device/google/clockwork/build/ClockworkBoardConfig.mk
 
 SECTOOLS_SECURITY_PROFILE := $(QCPATH)/securemsm/security_profiles/atherton_tz_security_profile.xml
 USESECTOOLV2 := true
@@ -82,7 +83,7 @@ BOARD_USES_METADATA_PARTITION := true
          BOARD_SUPER_PARTITION_SIZE := 4096000000
        endif
     else
-        BOARD_SUPER_PARTITION_SIZE := 2048000000
+        BOARD_SUPER_PARTITION_SIZE := 2147483648
         TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_non-AB_dynamic_partition.fstab
     endif
     ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
@@ -93,7 +94,7 @@ BOARD_USES_METADATA_PARTITION := true
     BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1979711488
     BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor system product system_ext
     BOARD_EXT4_SHARE_DUP_BLOCKS := true
-    BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x03000000
+    BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x04000000
 
 ### Dynamic partition Handling
 

@@ -142,15 +142,17 @@ ALLOW_MISSING_DEPENDENCIES := true
 BOARD_AVB_ENABLE := true
 
 # Default A/B configuration
-ENABLE_AB := true
+ENABLE_AB := false
 
 # Enable virtual-ab by default
-ENABLE_VIRTUAL_AB := true
+ENABLE_VIRTUAL_AB := false
 $(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 endif
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 TARGET_USES_NQ_NFC := false
 TARGET_USES_AOSP_NFC := true
@@ -487,6 +489,9 @@ PRODUCT_COPY_FILES += \
      frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 PRODUCT_BOOT_JARS += tcmiface
+
+#Charger
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/qbg_coproc_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
 
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
