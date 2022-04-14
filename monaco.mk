@@ -5,6 +5,9 @@ BUILD_BROKEN_DUP_RULES := true
 
 TARGET_SUPPORTS_WEARABLES := true
 
+TARGET_BOARD_PLATFORM := monaco
+QC_PROP_ROOT := vendor/qcom/proprietary
+QC_PATH := vendor/qcom/proprietary
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
 # todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
@@ -80,6 +83,10 @@ TARGET_HIBERNATION_INSECURE_ENABLE := true
 
 #Flag to enable arm mode switch in ABL Hibernation restore path
 TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
+
+# Enable incremental fs
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.incremental.enable=yes
 
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
@@ -293,7 +300,7 @@ $(call inherit-product-if-exists,vendor/google_clockwork/products/clockwork_serv
 PRODUCT_NAME := monaco
 PRODUCT_DEVICE := monaco
 PRODUCT_BRAND := google
-PRODUCT_MODEL := Monaco for arm
+PRODUCT_MODEL := Dialga
 
 
 
@@ -442,7 +449,6 @@ PRODUCT_COPY_FILES += \
         frameworks/native/data/etc/android.hardware.audio.output.xml:system/etc/permissions/android.hardware.audio.output.xml \
         frameworks/av/media/libstagefright/data/media_codecs_google_video_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_le.xml \
         frameworks/native/data/etc/android.hardware.screen.portrait.xml:system/etc/permissions/android.hardware.screen.portrait.xml \
-        frameworks/native/data/etc/android.hardware.sensor.heartrate.xml:system/etc/permissions/android.hardware.sensor.heartrate.xml \
         frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
 
 # VB xml
@@ -491,7 +497,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_BOOT_JARS += tcmiface
 
 #Charger
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/qbg_coproc_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
+PRODUCT_PACKAGES += qbg_coproc_fstab.qti
 
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -574,3 +580,6 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-prod
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 ro.vendor.qc_aon_presence = 1
+
+RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.radio.apm_sim_not_pwdn=0
