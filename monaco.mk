@@ -100,7 +100,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 endif
 
 PRODUCT_PROPERTY_OVERRIDES += \
-  dalvik.vm.dex2oat-threads=4 \
+  dalvik.vm.dex2oat-threads=2 \
   dalvik.vm.boot-dex2oat-threads=4 \
 
 $(call inherit-product-if-exists, vendor/qcom/gpu/monaco/monaco-gpu-vendor.mk)
