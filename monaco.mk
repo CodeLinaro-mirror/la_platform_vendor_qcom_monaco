@@ -340,6 +340,10 @@ ifeq ($(TARGET_USES_5.4_KERNEL), true)
 TARGET_EXCLUDES_DISPLAY_PP := true
 endif
 
+#wm density for square watch
+PRODUCT_PROPERTY_OVERRIDES += \
+	ro.sf.lcd_density=205
+
 #include sensors makefiles
 #$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
 #$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
