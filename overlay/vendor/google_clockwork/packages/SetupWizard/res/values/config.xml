@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted (subject to the limitations in the
+disclaimer below) provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above
+      copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided
+      with the distribution.
+
+    * Neither the name of Qualcomm Innovation Center, Inc. nor the names of its
+      contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission.
+
+NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
+GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
+HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+
+<resources>
+    <!-- Value used in the BLE advertising data to allow filtering by the companion app. -->
+      <integer name="ble_manufacturer_advertising_group">54</integer>
+
+    <!-- Devices that would like to start Bluetooth pairing process through
+         Google Fast Pair Service (GFPS) can set this to true so that they can broadcast
+         Google Fast Pair Service advertisement packets.
+         This value should be set to true for both App Launch and Fast Pair devices.
+         Devices can further specify the GFPS feature that they want to adopt using the
+         `gfps_version` value. -->
+    <bool name="enable_google_fast_pair_service">true</bool>
+
+    <!-- Devices that would like to broadcast BLE packets for Google Fast Pair Service can set this
+         to their respective model ID generated during device registration for Google Fast Pair
+         Service. Note that, if model ID is set in system properties, the value from system
+         properties will be used for fast pairing. Otherwise, this value will be used. -->
+    <string name="google_fast_pair_service_model_id">610E2B</string>
+
+    <!-- A debug model ID that will be used AND prioritized over google_fast_pair_service_model_id
+         only in non-user builds.  -->
+    <string name="debug_google_fast_pair_service_model_id">610E2B</string>
+
+    <!-- Devices that would like to broadcast BLE packets for Google Fast pair Service can set this
+         to the amount of milliseconds they want to advertise fast pair advertisement packets. Once
+         the device has advertised for fast pairing for this amount of milliseconds, it will switch
+         to advertising non fast pair BLE advertisements. -->
+    <integer name="fast_pair_advertisement_timeout_millis">300000</integer>
+
+
+</resources>
