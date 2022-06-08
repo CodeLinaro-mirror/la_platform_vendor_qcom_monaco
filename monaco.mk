@@ -710,4 +710,9 @@ endif
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 ro.vendor.qc_aon_presence = 1
 
+# Use Wear3 Reference Companion
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.oem.companion_package = "com.google.android.apps.wear.referencecompanion" \
+    ro.oem.companion_digest = "a197f9212f2fed64f0ff9c2a4edf24b9c8801c8c"
+
 RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
