@@ -1,3 +1,35 @@
+TARGET_USES_NQ_NFC := false
+TARGET_USES_AOSP_NFC := true
+
+WEAR_OS_BUILD_SYSTEM_ENABLED := false
+TARGET_USE_WEAR_QC_BT_STACK := false
+TARGET_BOARD_PLATFORM := monaco
+
+ifeq ($(TARGET_USE_WEAR_QC_BT_STACK), true)
+    PRODUCT_SOONG_NAMESPACES += \
+        vendor/qcom/opensource/monaco/commonsys/packages/apps/Bluetooth \
+        vendor/qcom/opensource/monaco/commonsys/system/bt \
+        vendor/qcom/opensource/monaco/commonsys/bluetooth_ext
+endif #TARGET_USE_WEAR_QC_BT_STACK
+
+TARGET_DEVICE := monaco
+TARGET_BOARD_PLATFORM := monaco
+#PREBUILT_KERNEL := true
+QC_PROP_ROOT := vendor/qcom/proprietary
+QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
+BOARD_COMMON_DIR := device/qcom/common
+BOARD_SEPOLICY_DIR := device/qcom/sepolicy
+BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
+BOARD_BT_DIR := hardware/qcom/bt
+BOARD_WLAN_DIR := device/qcom/wlan
+BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
+BOARD_DISPLAY_HAL := hardware/qcom/display
+BOARD_VCOMMON_DIR := device/qcom/vendor-common
+QCOM_MEDIA_ROOT := hardware/qcom/media
+BOARD_GPS_DIR := hardware/qcom/gps
+BOARD_NXP_DIR := vendor/nxp/opensource
+#include $(QC_PROP_ROOT)/common/copy_files.mk
+
 
 BUILD_BROKEN_DUP_RULES := true
 
@@ -17,15 +49,6 @@ AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 TARGET_SYSTEM_PROP := device/qcom/monaco/system.prop
 # Target supports smartPA
 WEARABLE_SUPPORTS_TFA_SMARTPA := true
-
-BOARD_COMMON_DIR := device/qcom/common
-BOARD_SEPOLICY_DIR := device/qcom/sepolicy
-BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
-BOARD_BT_DIR := hardware/qcom/bt
-BOARD_WLAN_DIR := device/qcom/wlan
-BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
-BOARD_DISPLAY_HAL := hardware/qcom/display
-BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
 TARGET_EXCLUDES_DISPLAY_PP := true
 TARGET_EXCLUDES_MULTI_DISPLAY := true
@@ -215,7 +238,7 @@ BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-$(call inherit-product, build/make/target/product/gsi_keys.mk)
+#$(call inherit-product, build/make/target/product/gsi_keys.mk)
 endif
 # f2fs utilities
 PRODUCT_PACKAGES += \
@@ -455,7 +478,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:system/etc/permissions/android.software.verified_boot.xml
 
-$(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
+#$(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
 
 #
 # system prop for opengles version
@@ -545,6 +568,7 @@ endif # BOARD_WLAN_DIR
 
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
 
 #include adsprpc makefiles
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_vendor_product.mk)

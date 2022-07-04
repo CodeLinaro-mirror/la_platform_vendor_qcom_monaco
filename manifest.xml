@@ -177,6 +177,13 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         </interface>
     </hal>
     <!-- esepowermanager -->
+    <hal format="aidl" optional="false">
+        <name>android.hardware.power</name>
+        <interface>
+            <name>IPower</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <hal format="hidl">
         <name>vendor.qti.esepowermanager</name>
         <transport>hwbinder</transport>
@@ -536,15 +543,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <interface>
             <name>IBluetoothSar</name>
             <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="hidl">
-         <name>vendor.qti.hardware.AGMIPC</name>
-         <transport>hwbinder</transport>
-         <version>1.0</version>
-         <interface>
-             <name>IAGM</name>
-             <instance>default</instance>
         </interface>
     </hal>
     <!-- fm -->
