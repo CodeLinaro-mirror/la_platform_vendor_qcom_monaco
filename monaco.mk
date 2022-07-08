@@ -63,6 +63,9 @@ TARGET_SUPPORTS_AON_UTILITY := true
 # Flag to be used to enable sidekick metrics feature
 TARGET_SUPPORTS_SIDEKICK_METRICS := false
 
+# Flag to be used to enable Wear Health Services feature
+TARGET_SUPPORTS_WEAR_HEALTH_SERVICE := true
+
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
