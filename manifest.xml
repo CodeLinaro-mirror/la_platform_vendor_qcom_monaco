@@ -511,20 +511,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- Bluetooth Offload service-->
-    <hal format="hidl">
-        <name>vendor.qti.hardware.bluetooth_offload</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IBluetoothOffload</name>
-            <instance>default</instance>
-        </interface>
-        <interface>
-            <name>IBluetoothOffloadService</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
     <!-- BluetoothSar service-->
     <hal format="hidl">
         <name>vendor.qti.hardware.bluetooth_sar</name>
