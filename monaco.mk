@@ -61,7 +61,7 @@ TARGET_NOT_SUPPORT_VULKAN := false
 TARGET_SUPPORTS_AON_UTILITY := true
 
 # Flag to be used to enable sidekick metrics feature
-TARGET_SUPPORTS_SIDEKICK_METRICS := true
+TARGET_SUPPORTS_SIDEKICK_METRICS := false
 
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
@@ -580,6 +580,9 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-prod
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 ro.vendor.qc_aon_presence = 1
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ro.vendor.enable_qc_dsframework = 0
 
 RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
 PRODUCT_PROPERTY_OVERRIDES += persist.vendor.radio.apm_sim_not_pwdn=0

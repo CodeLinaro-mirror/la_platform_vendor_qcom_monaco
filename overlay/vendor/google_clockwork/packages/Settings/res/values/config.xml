@@ -37,4 +37,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
      Set this to false here as we want this switch to be controlled by SBM -->
 <bool name="config_tiltToBrightDefaultEnabled">false</bool>
 
+<!-- Specifies whether device disables charging sounds. -->
+<bool name="config_disableChargingSounds">false</bool>
+
 </resources>
