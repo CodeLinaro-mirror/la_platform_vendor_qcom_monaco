@@ -46,6 +46,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
          `gfps_version` value. -->
     <bool name="enable_google_fast_pair_service">true</bool>
 
+    <!-- This value only applies to devices that have enabled the `enable_google_fast_pair_service`
+         value. 0 (default) reperesents an App Launch device, 1 represents a Fast Pair device. -->
+    <integer name="gfps_version">1</integer>
+
     <!-- Devices that would like to broadcast BLE packets for Google Fast Pair Service can set this
          to their respective model ID generated during device registration for Google Fast Pair
          Service. Note that, if model ID is set in system properties, the value from system
