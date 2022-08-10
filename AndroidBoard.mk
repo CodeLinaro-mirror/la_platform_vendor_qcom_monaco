@@ -150,3 +150,8 @@ else
    include vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
 endif # BOARD_OPENSOURCE_DIR
 
+# override default make with prebuilt make path (if any)
+#----------------------------------------------------------------------
+ifneq (, $(wildcard $(shell pwd)/prebuilts/build-tools/linux-x86/bin/make))
+    MAKE := $(shell pwd)/prebuilts/build-tools/linux-x86/bin/$(MAKE)
+endif
