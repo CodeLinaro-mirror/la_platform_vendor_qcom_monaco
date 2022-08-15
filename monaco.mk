@@ -63,6 +63,9 @@ TARGET_SUPPORTS_AON_UTILITY := true
 # Flag to be used to enable sidekick metrics feature
 TARGET_SUPPORTS_SIDEKICK_METRICS := false
 
+# Flag to be used to enable Wear Health Services feature
+TARGET_SUPPORTS_WEAR_HEALTH_SERVICE := true
+
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
@@ -497,6 +500,14 @@ PRODUCT_COPY_FILES += \
 PRODUCT_BOOT_JARS += tcmiface
 
 #Charger
+ifeq ($(ENABLE_AB),true)
+   PRODUCT_COPY_FILES += \
+        device/qcom/monaco/qbg_coproc_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
+else
+   PRODUCT_COPY_FILES += \
+        device/qcom/monaco/qbg_coproc_non-AB_variant.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
+endif
+
 PRODUCT_PACKAGES += qbg_coproc_fstab.qti
 
 # Vendor property to enable advanced network scanning
