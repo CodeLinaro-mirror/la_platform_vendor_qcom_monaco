@@ -5,6 +5,9 @@ BUILD_BROKEN_DUP_RULES := true
 
 TARGET_SUPPORTS_WEARABLES := true
 
+TARGET_BOARD_PLATFORM := monaco
+QC_PROP_ROOT := vendor/qcom/proprietary
+QC_PATH := vendor/qcom/proprietary
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
 # todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
@@ -27,6 +30,7 @@ BOARD_VCOMMON_DIR := device/qcom/vendor-common
 TARGET_EXCLUDES_DISPLAY_PP := true
 TARGET_EXCLUDES_MULTI_DISPLAY := true
 
+DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco/overlay
 
 CLOCKWORK_DISABLE_GOOGLE_TTS := true
 INCLUDE_GOOGLE_SANS_FONT := false
@@ -57,7 +61,10 @@ TARGET_NOT_SUPPORT_VULKAN := false
 TARGET_SUPPORTS_AON_UTILITY := true
 
 # Flag to be used to enable sidekick metrics feature
-TARGET_SUPPORTS_SIDEKICK_METRICS := true
+TARGET_SUPPORTS_SIDEKICK_METRICS := false
+
+# Flag to be used to enable Wear Health Services feature
+TARGET_SUPPORTS_WEAR_HEALTH_SERVICE := true
 
 # Flag to enable DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
@@ -80,6 +87,10 @@ TARGET_HIBERNATION_INSECURE_ENABLE := true
 #Flag to enable arm mode switch in ABL Hibernation restore path
 TARGET_HIBERNATION_32BIT_MODE_SWITCH := true
 
+# Enable incremental fs
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.incremental.enable=yes
+
 # Support for new wear boot animation
 PRODUCT_COPY_FILES += \
      device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip \
@@ -92,7 +103,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 endif
 
 PRODUCT_PROPERTY_OVERRIDES += \
-  dalvik.vm.dex2oat-threads=4 \
+  dalvik.vm.dex2oat-threads=2 \
   dalvik.vm.boot-dex2oat-threads=4 \
 
 $(call inherit-product-if-exists, vendor/qcom/gpu/monaco/monaco-gpu-vendor.mk)
@@ -102,7 +113,9 @@ $(call inherit-product-if-exists, vendor/qcom/gpu/monaco/monaco-gpu-vendor.mk)
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
-
+#target specific runtime prop for qspm
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.qspm.enable=true
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
@@ -139,15 +152,17 @@ ALLOW_MISSING_DEPENDENCIES := true
 BOARD_AVB_ENABLE := true
 
 # Default A/B configuration
-ENABLE_AB := true
+ENABLE_AB := false
 
 # Enable virtual-ab by default
-ENABLE_VIRTUAL_AB := true
+ENABLE_VIRTUAL_AB := false
 $(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 endif
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 TARGET_USES_NQ_NFC := false
 TARGET_USES_AOSP_NFC := true
@@ -288,7 +303,7 @@ $(call inherit-product-if-exists,vendor/google_clockwork/products/clockwork_serv
 PRODUCT_NAME := monaco
 PRODUCT_DEVICE := monaco
 PRODUCT_BRAND := google
-PRODUCT_MODEL := Monaco for arm
+PRODUCT_MODEL := Dialga
 
 
 
@@ -437,7 +452,6 @@ PRODUCT_COPY_FILES += \
         frameworks/native/data/etc/android.hardware.audio.output.xml:system/etc/permissions/android.hardware.audio.output.xml \
         frameworks/av/media/libstagefright/data/media_codecs_google_video_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_le.xml \
         frameworks/native/data/etc/android.hardware.screen.portrait.xml:system/etc/permissions/android.hardware.screen.portrait.xml \
-        frameworks/native/data/etc/android.hardware.sensor.heartrate.xml:system/etc/permissions/android.hardware.sensor.heartrate.xml \
         frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml
 
 # VB xml
@@ -484,6 +498,17 @@ PRODUCT_COPY_FILES += \
      frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 PRODUCT_BOOT_JARS += tcmiface
+
+#Charger
+ifeq ($(ENABLE_AB),true)
+   PRODUCT_COPY_FILES += \
+        device/qcom/monaco/qbg_coproc_fstab.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
+else
+   PRODUCT_COPY_FILES += \
+        device/qcom/monaco/qbg_coproc_non-AB_variant.qti:$(TARGET_COPY_OUT_VENDOR)/etc/qbg_coproc_fstab.qti
+endif
+
+PRODUCT_PACKAGES += qbg_coproc_fstab.qti
 
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -563,3 +588,12 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_
 #Enable perf products if exiss
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
 ###################################################################################
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ro.vendor.qc_aon_presence = 1
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ro.vendor.enable_qc_dsframework = 0
+
+RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.radio.apm_sim_not_pwdn=0

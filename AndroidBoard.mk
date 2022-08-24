@@ -111,6 +111,18 @@ else
    include device/qcom/vendor-common/MergeConfig.mk
 endif # BOARD_VCOMMON_DIR
 
+include $(CLEAR_VARS)
+ifeq ($(ENABLE_AB), true)
+   LOCAL_SRC_FILES       := qbg_coproc_fstab.qti
+else
+   LOCAL_SRC_FILES       := qbg_coproc_non-AB_variant.qti
+endif
+LOCAL_MODULE_TAGS  := optional
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE       := qbg_coproc_fstab.qti
+LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
+include $(BUILD_PREBUILT)
+
 #----------------------------------------------------------------------
 # Radio image
 #----------------------------------------------------------------------
