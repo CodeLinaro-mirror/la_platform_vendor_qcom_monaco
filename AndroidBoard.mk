@@ -14,30 +14,49 @@ TARGET_HOST_LD_OVERRIDE := $(TARGET_HOST_COMPILER_PREFIX_OVERRIDE)ld
 # Compile (L)ittle (K)ernel bootloader and the nandwrite utility
 #----------------------------------------------------------------------
 ifneq ($(strip $(TARGET_NO_BOOTLOADER)),true)
+ifneq ($(strip $(TARGET_SIGNONLY_BOOTLOADER)),true)
 
 # Compile
 include bootable/bootloader/edk2/AndroidBoot.mk
 
 $(INSTALLED_BOOTLOADER_MODULE): $(TARGET_EMMC_BOOTLOADER) | $(ACP)
+else
+TARGET_EMMC_BOOTLOADER := $(TARGET_BOARD_UNSIGNED_ABL_DIR)/unsigned_abl.elf
+SIGN_ABL := $(PRODUCT_OUT)/abl.elf
+SECTOOLSV2_BIN := $(QCPATH)/sectools/Linux/sectools
+define sec-image-generate
+        echo "Generating signed appsbl using secimagev2 tool"
+        rm -rf $(PRODUCT_OUT)/abl.elf
+        ( $(SECTOOLSV2_BIN) secure-image $(TARGET_EMMC_BOOTLOADER) \
+                --outfile $(PRODUCT_OUT)/abl.elf \
+                --image-id ABL \
+                --security-profile $(SECTOOLS_SECURITY_PROFILE) \
+                --sign \
+                --signing-mode TEST \
+                > $(PRODUCT_OUT)/secimage.log 2>&1 )
+        echo "Completed secimagev2 signed appsbl (ABL) (logs in $(PRODUCT_OUT)/secimage.log)"
+endef
+
+$(SIGN_ABL): $(TARGET_EMMC_BOOTLOADER)
+	$(call sec-image-generate)
+$(INSTALLED_BOOTLOADER_MODULE): $(SIGN_ABL) | $(ACP)
+endif
 	$(transform-prebuilt-to-target)
 $(BUILT_TARGET_FILES_PACKAGE): $(INSTALLED_BOOTLOADER_MODULE)
 
 droidcore: $(INSTALLED_BOOTLOADER_MODULE)
+droidcore-unbundled: $(INSTALLED_BOOTLOADER_MODULE)
 endif
 
 #----------------------------------------------------------------------
 # Compile Linux Kernel
 #----------------------------------------------------------------------
-ifeq ($(TARGET_KERNEL_VERSION), 4.19)
-ifeq ($(KERNEL_DEFCONFIG),)
-     KERNEL_DEFCONFIG := vendor/bengal_defconfig
-endif
-else ifeq ($(TARGET_KERNEL_VERSION), 5.4)
+ifeq ($(TARGET_KERNEL_VERSION), 5.4)
 ifeq ($(KERNEL_DEFCONFIG),)
      KERNEL_DEFCONFIG := vendor/monaco-debug_defconfig
 endif
-endif
 include device/qcom/kernelscripts/kernel_definitions.mk
+endif
 
 #----------------------------------------------------------------------
 # Copy additional target-specific files
@@ -71,11 +90,20 @@ include $(CLEAR_VARS)
 LOCAL_MODULE       := fstab.qcom
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := ETC
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 ifeq ($(ENABLE_AB), true)
-LOCAL_SRC_FILES    := fstab_AB_dynamic_partition.qti
+LOCAL_SRC_FILES    := fstabs-5.15/fstab_AB_dynamic_partition.qti
 else
-LOCAL_SRC_FILES    := fstab_non_AB_dynamic_partition.qti
+LOCAL_SRC_FILES    := fstabs-5.15/fstab_non_AB_dynamic_partition.qti
 endif
+else
+ifeq ($(ENABLE_AB), true)
+LOCAL_SRC_FILES    := fstabs-5.4/fstab_AB_dynamic_partition.qti
+else
+LOCAL_SRC_FILES    := fstabs-5.4/fstab_non_AB_dynamic_partition.qti
+endif
+endif
+
 LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
 include $(BUILD_PREBUILT)
 
@@ -84,15 +112,22 @@ include $(CLEAR_VARS)
 LOCAL_MODULE       := fstab.qcom
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := ETC
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 ifeq ($(ENABLE_AB), true)
-LOCAL_SRC_FILES    := fstab_AB_variant.qti
+LOCAL_SRC_FILES    := fstabs-5.15/fstab_AB_variant.qti
 else
-LOCAL_SRC_FILES    := fstab_non_AB_variant.qti
+LOCAL_SRC_FILES    := fstabs-5.15/fstab_non_AB_variant.qti
+endif
+else
+ifeq ($(ENABLE_AB), true)
+LOCAL_SRC_FILES    := fstabs-5.4/fstab_AB_variant.qti
+else
+LOCAL_SRC_FILES    := fstabs-5.4/fstab_non_AB_variant.qti
 endif
 LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
 include $(BUILD_PREBUILT)
 endif
-
+endif
 # Runtime Resource Overlay package definition
 include $(CLEAR_VARS)
 
@@ -118,6 +153,10 @@ LOCAL_MODULE_CLASS := ETC
 LOCAL_SRC_FILES    := qbg_coproc_fstab.qti
 LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
 include $(BUILD_PREBUILT)
+
+ifeq ($(TARGET_USES_QSSI), true)
+include device/qcom/vendor-common/MergeConfig.mk
+endif
 
 #----------------------------------------------------------------------
 # Radio image

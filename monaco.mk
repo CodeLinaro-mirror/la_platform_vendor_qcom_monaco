@@ -33,6 +33,7 @@ BOARD_NXP_DIR := vendor/nxp/opensource
 
 BUILD_BROKEN_DUP_RULES := true
 
+RELAX_USES_LIBRARY_CHECK := true
 ########## WEARABLES Specific Flags  #####################
 
 TARGET_SUPPORTS_WEARABLES := true
@@ -161,21 +162,45 @@ PRODUCT_PACKAGES += disable_configstore
 
 #########################End of Go configs########################################
 
+# Kernel configurations
+ifneq ($(wildcard kernel/msm-4.19),)
+    TARGET_KERNEL_VERSION := 4.19
+    $(warning "Build with 4.19 kernel.")
+else ifneq ($(wildcard kernel/msm-5.4),)
+    TARGET_KERNEL_VERSION := 5.4
+    $(warning "Build with 5.4 kernel.")
+else
+    TARGET_KERNEL_VERSION := 5.15
+    #Kernel platform
+    TARGET_USES_KERNEL_PLATFORM := true
+    $(warning "Build with Kernel platform.")
+    #TARGET_USES_QSSI := true
+endif
 
-# For QSSI builds, we should skip building the system image. Instead we build the
-# "non-system" images (that we support).
+ifeq ($(TARGET_KERNEL_VERSION), 5.4)
+TARGET_USES_5.4_KERNEL := true
+endif
+
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+$(call inherit-product, $(BOARD_VCOMMON_DIR)/common.mk)
+else
 $(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
-
+endif
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
-
+ifeq ($(TARGET_USES_QSSI), true)
+# Default A/B configuration
+ENABLE_AB := true
+# Enable virtual-ab by default
+ENABLE_VIRTUAL_AB := true
+else
 # Default A/B configuration
 ENABLE_AB := false
-
 # Enable virtual-ab by default
 ENABLE_VIRTUAL_AB := false
+endif
 $(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
@@ -240,6 +265,13 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 #$(call inherit-product, build/make/target/product/gsi_keys.mk)
 endif
+
+ifeq ($(TARGET_USES_KERNEL_PLATFORM),true)
+ifneq ("$(wildcard device/qcom/$(TARGET_BOARD_PLATFORM)-kernel/vendor_dlkm/system_dlkm.modules.blocklist)", "")
+PRODUCT_COPY_FILES += device/qcom/$(TARGET_BOARD_PLATFORM)-kernel/vendor_dlkm/system_dlkm.modules.blocklist:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/system_dlkm.modules.blocklist
+endif
+endif
+
 # f2fs utilities
 PRODUCT_PACKAGES += \
  sg_write_buffer \
@@ -258,9 +290,17 @@ POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
 FILESYSTEM_TYPE_vendor=ext4 \
 POSTINSTALL_OPTIONAL_vendor=true
 # Userdata checkpoint end
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.15/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/fstab.qcom
+endif
+else
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.15/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+else
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/fstab.qcom
+endif
 endif
 
 #fstab.qcom
@@ -335,20 +375,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 TARGET_DISABLE_DISPLAY := false
 
-# Kernel configurations
-ifneq ($(wildcard kernel/msm-4.19),)
-    TARGET_KERNEL_VERSION := 4.19
-    $(warning "Build with 4.19 kernel.")
-else ifneq ($(wildcard kernel/msm-5.4),)
-    TARGET_KERNEL_VERSION := 5.4
-    $(warning "Build with 5.4 kernel.")
-else
-    $(warning "Build with unknown kernel.")
-endif
-
-ifeq ($(TARGET_KERNEL_VERSION), 5.4)
-TARGET_USES_5.4_KERNEL := true
-endif
 
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
@@ -365,11 +391,6 @@ ifeq ($(TARGET_USES_5.4_KERNEL), true)
 TARGET_EXCLUDES_DISPLAY_PP := true
 endif
 
-#include sensors makefiles
-#$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_product.mk)
-#$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_board.mk)
-#$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/sns_vendor_noship_product.mk)
-#$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/vendor/sns_vendor_noship_board.mk)
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
@@ -437,12 +458,16 @@ ro.bluetooth.a2dp_offload.supported=true
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.disabled =false
 
-# A2DP offload DSP supported encoder list
+
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+DEVICE_MANIFEST_SKUS := monaco
+DEVICE_MANIFEST_MONACO_FILES := device/qcom/monaco/manifest_monaco.xml
+else
 PRODUCT_PROPERTY_OVERRIDES += \
-persist.bluetooth.a2dp_offload.cap=sbc
-
+    persist.bluetooth.a2dp_offload.cap=sbc \
+    persist.vendor.radio.apm_sim_not_pwdn=0
 DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
-
+endif
 ifneq ($(BOARD_OPENSOURCE_DIR), )
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
@@ -518,7 +543,6 @@ PRODUCT_PACKAGES += telephony-ext
 PRODUCT_COPY_FILES += \
      frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
-PRODUCT_BOOT_JARS += tcmiface
 
 #Charger
 PRODUCT_PACKAGES += qbg_coproc_fstab.qti
@@ -562,11 +586,72 @@ else
    include device/qcom/wlan/monaco/wlan.mk
 endif # BOARD_WLAN_DIR
 
+
+# For QSSI builds, we should skip building the system image. Instead we build the
+# "non-system" images (that we support).
+ifeq ($(TARGET_USES_QSSI), true)
+    PRODUCT_BUILD_SYSTEM_IMAGE := false
+    PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
+    PRODUCT_BUILD_VENDOR_IMAGE := true
+    PRODUCT_BUILD_VENDOR_DLKM_IMAGE := true
+    PRODUCT_BUILD_PRODUCT_IMAGE := false
+    PRODUCT_BUILD_SYSTEM_EXT_IMAGE := false
+    PRODUCT_BUILD_ODM_IMAGE := false
+    ifeq ($(ENABLE_AB), true)
+        PRODUCT_BUILD_CACHE_IMAGE := false
+    else
+        PRODUCT_BUILD_CACHE_IMAGE := true
+    endif
+    PRODUCT_BUILD_RAMDISK_IMAGE := true
+    PRODUCT_BUILD_RECOVERY_IMAGE := true
+    PRODUCT_BUILD_USERDATA_IMAGE := true
+
+    # Also, since we're going to skip building the system image, we also skip
+    # building the OTA package. We'll build this at a later step.
+    TARGET_SKIP_OTA_PACKAGE := true
+    PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+endif
+
+ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+    TARGET_USES_NEW_ION := true
+
+    # Disable DLKM generation until build support is available
+    TARGET_KERNEL_DLKM_DISABLE := true
+
+    # Tech specific flags
+    TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := false
+    TARGET_KERNEL_DLKM_BT_OVERRIDE := false
+    TARGET_KERNEL_DLKM_CAMERA_OVERRIDE := false
+    TARGET_KERNEL_DLKM_NFC_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DATA_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := false
+    TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := false
+    TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := false
+    TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
+    TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := false
+    TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := false
+    TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
+    TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
+    NEED_AIDL_NDK_PLATFORM_BACKEND := true
+    # Temp changes
+    TARGET_SUPPORTS_AON_UTILITY := false
+    TARGET_SUPPORTS_SIDEKICK_METRICS := false
+    TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
+    TARGET_SUPPORTS_WRIST_ORIENTATION := false
+    TARGET_SUPPORTS_DS := false
+    TARGET_SUPPORTS_S2D := false
+endif
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
-
+ifeq ($(TARGET_USES_QSSI), true)
+$(foreach sdefs, $(sort $(wildcard vendor/qcom/defs/product-defs/system/*.mk)), \
+    $(call inherit-product, $(sdefs)))
+$(foreach vdefs, $(sort $(wildcard vendor/qcom/defs/product-defs/vendor/*.mk)), \
+    $(call inherit-product, $(vdefs)))
+else
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
@@ -601,10 +686,10 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_
 
 #Enable perf products if exiss
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
+endif
 ###################################################################################
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 ro.vendor.qc_aon_presence = 1
 
 RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
-PRODUCT_PROPERTY_OVERRIDES += persist.vendor.radio.apm_sim_not_pwdn=0
