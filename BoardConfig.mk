@@ -77,13 +77,13 @@ BOARD_USES_METADATA_PARTITION := true
 # Define the Dynamic Partition sizes and groups.
      ifeq ($(ENABLE_AB), true)
       ifeq ($(ENABLE_VIRTUAL_AB), true)
-        BOARD_SUPER_PARTITION_SIZE := 2147483648
+        BOARD_SUPER_PARTITION_SIZE := 2684354560
         TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_AB_dynamic_partition.fstab
        else
          BOARD_SUPER_PARTITION_SIZE := 4096000000
        endif
     else
-        BOARD_SUPER_PARTITION_SIZE := 2147483648
+        BOARD_SUPER_PARTITION_SIZE := 2684354560
         TARGET_RECOVERY_FSTAB := device/qcom/monaco/recovery_non-AB_dynamic_partition.fstab
     endif
     ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
@@ -91,7 +91,7 @@ BOARD_USES_METADATA_PARTITION := true
         BOARD_INCLUDE_RECOVERY_DTBO := true
     endif
     BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1990791168
+    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 2516582400
     BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor system product system_ext
     BOARD_EXT4_SHARE_DUP_BLOCKS := true
     BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x04000000
