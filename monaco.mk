@@ -303,6 +303,8 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
+TARGET_ENABLE_QSEECOM := true
+
 # Audio configuration file
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
