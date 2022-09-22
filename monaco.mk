@@ -300,13 +300,13 @@ POSTINSTALL_OPTIONAL_vendor=true
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.15/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 endif
 else
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.15/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 endif
 endif
 
