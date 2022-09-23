@@ -15,21 +15,31 @@ endif #TARGET_USE_WEAR_QC_BT_STACK
 TARGET_DEVICE := monaco
 TARGET_BOARD_PLATFORM := monaco
 #PREBUILT_KERNEL := true
-QC_PROP_ROOT := vendor/qcom/proprietary
-QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
 BOARD_COMMON_DIR := device/qcom/common
 BOARD_SEPOLICY_DIR := device/qcom/sepolicy
-BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
 BOARD_BT_DIR := hardware/qcom/bt
 BOARD_WLAN_DIR := device/qcom/wlan
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
-QCOM_MEDIA_ROOT := hardware/qcom/media
-BOARD_GPS_DIR := hardware/qcom/gps
-BOARD_NXP_DIR := vendor/nxp/opensource
-#include $(QC_PROP_ROOT)/common/copy_files.mk
 
+ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
+    QC_PROP_ROOT := vendor/qcom/proprietary/monaco
+    QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
+    BOARD_OPENSOURCE_DIR := vendor/qcom/opensource/monaco
+    QCOM_MEDIA_ROOT := hardware/qcom/monaco/media
+    BOARD_GPS_DIR := hardware/qcom/monaco/gps
+    BOARD_NXP_DIR := vendor/nxp/opensource/monaco
+else
+    QC_PROP_ROOT := vendor/qcom/proprietary
+    QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
+    BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
+    QCOM_MEDIA_ROOT := hardware/qcom/media
+    BOARD_GPS_DIR := hardware/qcom/gps
+    BOARD_NXP_DIR := vendor/nxp/opensource
+endif
+
+#include $(QC_PROP_ROOT)/common/copy_files.mk
 
 BUILD_BROKEN_DUP_RULES := true
 
@@ -38,9 +48,6 @@ RELAX_USES_LIBRARY_CHECK := true
 
 TARGET_SUPPORTS_WEARABLES := true
 
-TARGET_BOARD_PLATFORM := monaco
-QC_PROP_ROOT := vendor/qcom/proprietary
-QC_PATH := vendor/qcom/proprietary
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
 # todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
