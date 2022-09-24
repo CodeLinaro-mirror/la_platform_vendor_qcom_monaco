@@ -587,11 +587,13 @@ TARGET_HAS_DIAG_ROUTER := true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
+ifneq ($(TEMP_DISABLE_WLAN_MK), )
 ifneq ($(BOARD_WLAN_DIR), )
    include $(BOARD_WLAN_DIR)/monaco/wlan.mk
 else
    include device/qcom/wlan/monaco/wlan.mk
 endif # BOARD_WLAN_DIR
+endif
 
 
 # For QSSI builds, we should skip building the system image. Instead we build the
