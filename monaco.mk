@@ -188,7 +188,7 @@ ifeq ($(TARGET_KERNEL_VERSION), 5.4)
 TARGET_USES_5.4_KERNEL := true
 endif
 
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+ifeq ($(TARGET_USES_QSSI), true)
 $(call inherit-product, $(BOARD_VCOMMON_DIR)/common.mk)
 else
 $(call inherit-product, $(BOARD_COMMON_DIR)/common.mk)
