@@ -502,7 +502,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         </interface>
     </hal>
     <!-- Bluetooth Offload service-->
-    <hal format="hidl">
+    <!--<hal format="hidl">
         <name>vendor.qti.hardware.bluetooth_offload</name>
         <transport>hwbinder</transport>
         <version>1.0</version>
@@ -514,7 +514,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <name>IBluetoothOffloadService</name>
             <instance>default</instance>
         </interface>
-    </hal>
+    </hal>-->
 
     <!-- Camera PostProcessing service -->
     <hal format="hidl">
