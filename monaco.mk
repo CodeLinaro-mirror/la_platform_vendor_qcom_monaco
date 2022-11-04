@@ -569,6 +569,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_zsl_mode=1
 
+#SKU Property to run device manifest
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.boot.product.vendor.sku=monaco
+
 # Enable qcrild and disable rild
 ENABLE_VENDOR_RIL_SERVICE := true
 PRODUCT_PROPERTY_OVERRIDES += \
