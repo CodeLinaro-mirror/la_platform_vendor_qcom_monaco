@@ -276,10 +276,8 @@ endif
 #################################################################################
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
-ifeq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
 -include vendor/qcom/defs/board-defs/legacy/bt-commonsys-intf-legacy-board.mk
 -include vendor/qcom/defs/board-defs/legacy/bt-vendor-proprietary-board.mk
-endif
 
 BUILD_BROKEN_DUP_RULES := true
 TARGET_USES_64_BIT_BINDER := true
