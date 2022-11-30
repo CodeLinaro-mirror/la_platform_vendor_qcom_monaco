@@ -291,7 +291,7 @@ TARGET_USES_QSPM := true
 
 #Temp: will remove once bringup done
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-BOARD_HAS_QCOM_WLAN := false
+BOARD_HAS_QCOM_WLAN := true
 BOARD_HAVE_BLUETOOTH := false
 BOARD_HAVE_QCOM_FM := false
 endif
