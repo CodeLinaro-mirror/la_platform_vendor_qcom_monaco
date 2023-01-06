@@ -468,6 +468,10 @@ persist.vendor.qcom.bluetooth.soc=slate
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.bluetooth.a2dp_offload.supported=true
 
+# Add offload codecs
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.bluetooth.a2dp_offload.cap=sbc-aac
+
 # Vendor property for enable A2DP offload
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.disabled =false
@@ -478,7 +482,6 @@ DEVICE_MANIFEST_SKUS := monaco
 DEVICE_MANIFEST_MONACO_FILES := device/qcom/monaco/manifest_monaco.xml
 else
 PRODUCT_PROPERTY_OVERRIDES += \
-    persist.bluetooth.a2dp_offload.cap=sbc \
     persist.vendor.radio.apm_sim_not_pwdn=0
 DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
 endif
