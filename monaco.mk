@@ -709,9 +709,6 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-prod
 endif
 ###################################################################################
 
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-ro.vendor.qc_aon_presence = 1
-
 # Use Wear3 Reference Companion
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.oem.companion_package = "com.google.android.apps.wear.referencecompanion" \
