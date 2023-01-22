@@ -81,6 +81,8 @@ CLOCKWORK_ENABLE_TELEPHONY := true
 
 # Use 1P sysui
 CLOCKWORK_SYSUI_MODULE := ClockworkSysUiGoogle
+# Use Alpha Channel
+WEAR_SYSUI_GOOGLE_USE_ALT_VERSION := true
 
 # Enable Traditional Watch Mode (TWM)
 #CLOCKWORK_ENABLE_TRADITIONAL_WATCH_MODE := true
