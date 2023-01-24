@@ -206,9 +206,9 @@ ENABLE_AB := true
 ENABLE_VIRTUAL_AB := true
 else
 # Default A/B configuration
-ENABLE_AB := false
+ENABLE_AB := true
 # Enable virtual-ab by default
-ENABLE_VIRTUAL_AB := false
+ENABLE_VIRTUAL_AB := true
 endif
 $(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
 
@@ -499,9 +499,7 @@ endif # BOARD_OPENSOURCE_DIR
 
 #DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     device/qcom/monaco/vendor_framework_compatibility_matrix.xml
-ifeq ($(ENABLE_AB), true)
-DEVICE_MANIFEST_FILE += device/qcom/monaco/manifest_ab.xml
-endif
+
 DEVICE_MATRIX_FILE   := $(BOARD_COMMON_DIR)/compatibility_matrix.xml
 
 # Kernel modules install path
