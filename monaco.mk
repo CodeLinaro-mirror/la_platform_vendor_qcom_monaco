@@ -660,6 +660,7 @@ ifeq ($(TARGET_KERNEL_VERSION), 5.15)
     TARGET_SUPPORTS_SIDEKICK_METRICS := false
     TARGET_SUPPORTS_WRIST_ORIENTATION := false
     TARGET_SUPPORTS_S2D := false
+    TARGET_SUPPORTS_DS := false
 endif
 
 ###################################################################################
