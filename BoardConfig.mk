@@ -90,7 +90,7 @@ endif
 # Define the Dynamic Partition sizes and groups.
      ifeq ($(ENABLE_AB), true)
       ifeq ($(ENABLE_VIRTUAL_AB), true)
-        BOARD_SUPER_PARTITION_SIZE := 2684354560
+        BOARD_SUPER_PARTITION_SIZE := 4294967296
         ifeq ($(TARGET_KERNEL_VERSION), 5.15)
             TARGET_RECOVERY_FSTAB := device/qcom/monaco/fstabs-5.15/recovery_AB_dynamic_partition.fstab
         else
@@ -112,7 +112,7 @@ endif
         BOARD_INCLUDE_RECOVERY_DTBO := true
     endif
     BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 2516582400
+    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 4290772992
     ifeq ($(TARGET_USES_QSSI), true)
         BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor vendor_dlkm system_dlkm
     else ifeq ($(TARGET_KERNEL_VERSION), 5.15)
