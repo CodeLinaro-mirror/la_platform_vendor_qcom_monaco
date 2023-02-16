@@ -75,6 +75,9 @@ CLOCKWORK_DISABLE_ELEMENTS_WATCHFACES := false
 CLOCKWORK_DISABLE_RETAIL_ATTRACT_LOOP := false
 CLOCKWORK_ENABLE_SIDEKICK_WATCHFACES := true
 
+# Enable health services flag for 5100
+CLOCKWORK_ENABLE_HEALTH_SERVICES_HAL := true
+
 # Setting this flag to 'true' adds all telephony related packages listed
 # in 'device/google/clockwork/build/clockwork.mk' to PRODUCT_PACKAGES
 CLOCKWORK_ENABLE_TELEPHONY := true
