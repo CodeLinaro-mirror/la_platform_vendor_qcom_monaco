@@ -106,7 +106,8 @@ TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
 # Enable wrist orientation
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    config.enable_wristorientation=1
+    config.enable_wristorientation=1 \
+    ro.vendor.touch_offload =1
 
 # Flag to enable DeepSleep
 TARGET_SUPPORTS_DS := true
