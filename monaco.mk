@@ -285,6 +285,9 @@ PRODUCT_COPY_FILES += device/qcom/$(TARGET_BOARD_PLATFORM)-kernel/vendor_dlkm/sy
 endif
 endif
 
+# Enable fsck.f2fs tool
+PRODUCT_PACKAGES += fsck.f2fs
+
 # f2fs utilities
 PRODUCT_PACKAGES += \
  sg_write_buffer \
