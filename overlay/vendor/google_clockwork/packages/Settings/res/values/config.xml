@@ -38,6 +38,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <bool name="config_tiltToBrightDefaultEnabled">false</bool>
 
 <!-- Specifies whether device disables charging sounds. -->
-<bool name="config_disableChargingSounds">false</bool>
+<bool name="config_disableChargingSounds">true</bool>
 
 </resources>
