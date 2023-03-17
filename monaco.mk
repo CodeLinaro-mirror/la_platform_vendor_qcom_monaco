@@ -130,6 +130,10 @@ PRODUCT_COPY_FILES += \
      device/google/clockwork/bootanimations/square_360/bootanimation.zip:system/media/bootanimation.zip \
      $(BOARD_COMMON_DIR)/ssohal/metric_sensors_list.txt:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/metric_sensors_list.txt
 
+# Support for device ID attestation
+PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
+
 # Set logcat buffer size to 1Mb for userdebug and eng build
 ifneq (,$(filter eng userdebug, $(TARGET_BUILD_VARIANT)))
 PRODUCT_PROPERTY_OVERRIDES += \
