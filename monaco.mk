@@ -218,16 +218,12 @@ ENABLE_AB := true
 # Enable virtual-ab by default
 ENABLE_VIRTUAL_AB := true
 endif
-$(warning " TAPAS ENABLE_VIRTUAL_AB = $(ENABLE_VIRTUAL_AB) is for Monaco")
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 endif
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-
-TARGET_USES_NQ_NFC := false
-TARGET_USES_AOSP_NFC := true
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
