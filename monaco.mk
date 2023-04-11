@@ -715,6 +715,13 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-prod
 endif
 ###################################################################################
 
+#Set power and stem_primary buttons locations
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.power.location.x = 340 \
+    ro.power.location.y = 70 \
+    ro.stem_primary.location.x = 340 \
+    ro.stem_primary.location.y = 340
+
 # Use Wear3 Reference Companion
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.oem.companion_package = "com.google.android.apps.wear.referencecompanion" \
