@@ -5,6 +5,15 @@ WEAR_OS_BUILD_SYSTEM_ENABLED := false
 TARGET_USE_WEAR_QC_BT_STACK := false
 TARGET_BOARD_PLATFORM := monaco
 
+SOC_MANUFACTURER = QTI
+SOC_MODEL = monaco
+# Set SoC manufacturer property
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.soc.manufacturer = $(SOC_MANUFACTURER)
+# Set SoC model property
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.soc.model = $(SOC_MODEL)
+
 ifeq ($(TARGET_USE_WEAR_QC_BT_STACK), true)
     PRODUCT_SOONG_NAMESPACES += \
         vendor/qcom/opensource/monaco/commonsys/packages/apps/Bluetooth \
