@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Please keep this value in sync with ../SysUIOverlay/res/values/config.xml -->
+    <!-- Override the default preview time to show on analog androidx WFs -->
+    <integer name="analog_preview_reference_time_secs"
+        description=" UNIX epoch in seconds for showing as the preview time for analog watch faces">
+        1527156576
+    </integer>
+
+    <!-- Please keep this value in sync with ../SysUIOverlay/res/values/config.xml -->
+    <!-- Override the default preview time to show on digital androidx WFs -->
+    <integer name="digital_preview_reference_time_secs"
+        description=" UNIX epoch in seconds for showing as the preview time for digital watch faces">
+        1527156576
+    </integer>
+</resources>

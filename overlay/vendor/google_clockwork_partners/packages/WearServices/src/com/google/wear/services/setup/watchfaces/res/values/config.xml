@@ -1,0 +1,23 @@
+<resources>
+    <!-- This array should be populated with the component names (flattened as per flattenToString)
+    of watch faces that should be automatically added to favorites. -->
+    <string-array name="promoted_watchfaces" translatable="false">
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.classica.ClassicaWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.athletica.AthleticaWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.orbita.OrbitaWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.timeintime.TimeInTimeWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.soloring.SoloRingWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.pilotbold.PilotBoldWatchFaceService</item>
+        <item>com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.bigtime.BigTimeWatchFaceService</item>
+    </string-array>
+    <!-- This array should be populated with the component names (flattened as per flattenToString)
+    of watch faces that should be automatically added to favorites for the retail mode experience. -->
+    <string-array name="retail_promoted_watchfaces" translatable="false"/>
+    <!-- This string should be populated with the component name (flattened as per flattenToString)
+    of default watch face. -->
+    <string name="default_watchface">com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService</string>
+    <!-- This string should be populated with the component name (flattened as per flattenToString)
+    of default watch face in retail mode experience. -->
+    <string name="retail_default_watchface">com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- See b/199208152 for details. -->
+    <integer name="initial_watchface_connection_timeout_secs"
+        description="The watch face connection timeout in seconds for the first watch face switch ever happened in the system">
+        60
+    </integer>
+</resources>

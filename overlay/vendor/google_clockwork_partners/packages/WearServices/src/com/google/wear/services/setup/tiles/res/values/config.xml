@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string-array
+      name="default_tiles">
+    <item>com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.calendar.uiv2.NextEventTileService</item>
+    <item>com.google.android.wearable.weather/.tiles.currentweather.CurrentWeatherTileService</item>
+    <item>com.google.android.apps.maps/com.google.android.apps.gmmwearable.tile.MapsTileProviderService</item>
+  </string-array>
+  <string-array
+      name="retail_default_tiles">
+    <item>com.google.android.wearable.weather/.tiles.currentweather.CurrentWeatherTileService</item>
+    <item>com.google.android.apps.musicweardemo.retailmode/com.google.android.apps.musicweardemo.retailmode.WearDemoTileService</item>
+  </string-array>
+  <integer name="maximum_tile_count" description="Default maximum tile count">
+    15
+  </integer>
+</resources>
