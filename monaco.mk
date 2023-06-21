@@ -371,6 +371,7 @@ endif
 TARGET_SUPPORTS_AON_2x := true
 
 TARGET_ENABLE_QSEECOM := true
+TARGET_ENABLE_DSQB    := true
 
 # Audio configuration file
 ifneq ($(BOARD_OPENSOURCE_DIR), )

@@ -28,7 +28,7 @@
 
 # Changes from Qualcomm Innovation Center are provided under the following license:
 #
-# Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+# Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted (subject to the limitations in the
@@ -113,6 +113,9 @@ on boot
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.qdss.inst.name "qdss_mdm"
     setprop vendor.usb.controller 4e00000.dwc3
+
+#Change UID and GID of DeepSleep-Quickboot sysfs node as system
+    chown system system /sys/kernel/etx_sysfs/dsqb_status
 
 #Load WLAN driver
     insmod /vendor/lib/modules/qca_cld3_wlan.ko
