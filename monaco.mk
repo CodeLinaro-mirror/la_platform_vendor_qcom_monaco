@@ -732,10 +732,10 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.stem_primary.location.x = 340 \
     ro.stem_primary.location.y = 340
 
-# Use Wear3 Reference Companion
+# Use Wear4 Engineering Companion
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.oem.companion_package = "com.google.android.apps.wear.referencecompanion" \
-    ro.oem.companion_digest = "a197f9212f2fed64f0ff9c2a4edf24b9c8801c8c"
+    ro.oem.companion_package = "com.google.android.apps.wear.engcompanion" \
+    ro.oem.companion_digest = "190ca1fbead519a15c58487e6b12e37be6e6fb4a"
 
 RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
 

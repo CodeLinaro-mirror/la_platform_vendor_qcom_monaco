@@ -36,7 +36,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 <resources>
     <!-- Value used in the BLE advertising data to allow filtering by the companion app. -->
-      <integer name="ble_manufacturer_advertising_group">54</integer>
+      <integer name="ble_manufacturer_advertising_group">107</integer>
 
     <!-- Devices that would like to start Bluetooth pairing process through
          Google Fast Pair Service (GFPS) can set this to true so that they can broadcast
