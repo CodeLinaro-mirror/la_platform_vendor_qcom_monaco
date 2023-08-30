@@ -7,7 +7,7 @@
     <string-array name="retail_promoted_watchfaces" translatable="false"/>
     <!-- This string should be populated with the component name (flattened as per flattenToString)
     of default watch face. -->
-    <string name="default_watchface">com.qualcomm.qti.customwatchface/com.qualcomm.qti.customwatchface.AnalogWatchFaceService</string>
+    <string name="default_watchface">com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace</string>
     <!-- This string should be populated with the component name (flattened as per flattenToString)
     of default watch face in retail mode experience. -->
     <string name="retail_default_watchface">com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService</string>
