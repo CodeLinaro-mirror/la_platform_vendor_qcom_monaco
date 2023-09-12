@@ -376,6 +376,10 @@ TARGET_ENABLE_QSEECOM := true
 TARGET_ENABLE_DSQB    := true
 
 # Audio configuration file
+
+#Enable AHAL and AGM as single process
+TARGET_USES_AGM_HIDL := true
+
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
 else
