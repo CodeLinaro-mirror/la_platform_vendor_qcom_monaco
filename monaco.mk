@@ -32,6 +32,8 @@ BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
+BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES := true
+
 ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
     QC_PROP_ROOT := vendor/qcom/proprietary/monaco
     QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
@@ -107,7 +109,10 @@ TARGET_SUPPORTS_AON_UTILITY := true
 TARGET_SUPPORTS_SIDEKICK_METRICS := true
 
 # Flag to enable DisplayOffload hal
-TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
+TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
+
+# Flag to enable OPM Modules
+TARGET_SUPPORTS_OPM := false
 
 # Flag to be used to enable WristOrientation hal
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
@@ -339,8 +344,6 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
 TARGET_DEFINES_DALVIK_HEAP := true
 
-# Temporary bring-up config -->
-PRODUCT_SUPPORTS_VERITY := false
 # Temporary bring-up config <--
 ###########
 PRODUCT_PROPERTY_OVERRIDES  += \
@@ -381,7 +384,7 @@ else
 endif # BOARD_OPENSOURCE_DIR
 
 
-$(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
+$(call inherit-product, device/google/clockwork/build/clockwork.mk)
 # List available watch ringtones in Settings->Sound->Watch ringtone option
 $(call inherit-product, device/google/clockwork/build/clockwork_ringtones.mk)
 # Add all supported software sudio codecs to PRODUCT_PACKAGES
@@ -542,17 +545,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:system/etc/permissions/android.software.verified_boot.xml
 
 #$(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
-
-#
-# system prop for opengles version
-#
-# 196608 is decimal for 0x30000 to report version 3
-# 196609 is decimal for 0x30001 to report version 3.1
-# 196610 is decimal for 0x30002 to report version 3.2
-PRODUCT_PROPERTY_OVERRIDES  += \
-    ro.opengles.version=196609
-
-
 
 # MIDI feature
 PRODUCT_COPY_FILES += \

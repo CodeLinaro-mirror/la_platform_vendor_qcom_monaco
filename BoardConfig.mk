@@ -275,10 +275,7 @@ USE_SENSOR_MULTI_HAL := true
 ifeq ($(AB_OTA_UPDATER), true)
 #namespace definition for librecovery_updater
 #differentiate legacy 'sg' or 'bsg' 'non-ufs' framework
-SOONG_CONFIG_NAMESPACES += ufsbsg
-
-SOONG_CONFIG_ufsbsg += ufsframework
-SOONG_CONFIG_ufsbsg_ufsframework := bsg
+$(call soong_config_set,ufsbsg, ufsframework, bsg)
 endif
 
 ifneq ($(TARGET_USES_KERNEL_PLATFORM),true)
