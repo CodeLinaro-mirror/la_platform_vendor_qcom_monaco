@@ -32,7 +32,6 @@ BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
-BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES := true
 
 ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
     QC_PROP_ROOT := vendor/qcom/proprietary/monaco
@@ -559,7 +558,7 @@ TARGET_MOUNT_POINTS_SYMLINKS := false
 
 #set KMGK_USE_QTI_SERVICE to true to enable QTI KEYMASTER and GATEKEEPER HIDLs
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
-KMGK_USE_QTI_SERVICE := true
+KMGK_USE_QTI_SERVICE := false
 endif
 
 BOARD_VNDK_VERSION := current

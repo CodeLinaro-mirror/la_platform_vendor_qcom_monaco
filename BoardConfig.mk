@@ -333,6 +333,10 @@ BUILD_BROKEN_USES_BUILD_HOST_SHARED_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
+#Python 2 is no longer supported, To by pass errors from using py2
+BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES := true
+#Clang property is deprecated, To by pass errors from using clang
+BUILD_BROKEN_CLANG_PROPERTY := true
 
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 include device/qcom/sepolicy_vndr/SEPolicy.mk

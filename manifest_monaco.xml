@@ -361,16 +361,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- WristOrientation hal -->
-    <hal format="hidl">
-        <name>vendor.google_clockwork.wristorientation</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IWristOrientation</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
     <!-- Camera PostProcessing service -->
     <hal format="hidl">
         <name>vendor.qti.hardware.camera.postproc</name>
