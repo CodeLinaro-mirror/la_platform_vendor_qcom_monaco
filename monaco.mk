@@ -13,6 +13,29 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.soc.model = $(SOC_MODEL)
 
+TARGET_DEVICE := monaco
+TARGET_BOARD_PLATFORM := monaco
+
+BOARD_COMMON_DIR := device/qcom/common/monaco
+BOARD_SEPOLICY_DIR := device/qcom/sepolicy/monaco
+BOARD_VSEPOLICY_DIR := device/qcom/sepolicy_vndr/monaco
+BOARD_BT_DIR := hardware/qcom/monaco/bt
+BOARD_WLAN_DIR := device/qcom/wlan/monaco
+BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
+BOARD_DISPLAY_HAL := hardware/qcom/monaco/display
+BOARD_VCOMMON_DIR := device/qcom/vendor-common/monaco
+QC_PROP_ROOT := vendor/qcom/proprietary/monaco
+QCPATH := vendor/qcom/proprietary/monaco
+QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
+BOARD_OPENSOURCE_DIR := vendor/qcom/opensource/monaco
+QCOM_MEDIA_ROOT := hardware/qcom/monaco/media
+BOARD_GPS_DIR := hardware/qcom/monaco/gps
+BOARD_NXP_DIR := vendor/nxp/opensource/monaco
+QCOM_WLAN_ROOT := hardware/qcom/monaco/wlan
+VENDOR_OPENSOURCE_DIR := vendor/qcom/opensource/monaco
+VENDOR_COMMON_DIR := device/qcom/common/monaco
+LOCAL_PATH := device/qcom/monaco
+
 ifeq ($(TARGET_USE_WEAR_QC_BT_STACK), true)
     PRODUCT_SOONG_NAMESPACES += \
         vendor/qcom/opensource/monaco/commonsys/packages/apps/Bluetooth \
@@ -20,34 +43,19 @@ ifeq ($(TARGET_USE_WEAR_QC_BT_STACK), true)
         vendor/qcom/opensource/monaco/commonsys/bluetooth_ext
 endif #TARGET_USE_WEAR_QC_BT_STACK
 
-TARGET_DEVICE := monaco
-TARGET_BOARD_PLATFORM := monaco
-#PREBUILT_KERNEL := true
-BOARD_COMMON_DIR := device/qcom/common
-BOARD_SEPOLICY_DIR := device/qcom/sepolicy
-BOARD_BT_DIR := hardware/qcom/bt
-BOARD_WLAN_DIR := device/qcom/wlan
-BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
-BOARD_DISPLAY_HAL := hardware/qcom/display
-BOARD_VCOMMON_DIR := device/qcom/vendor-common
-
-ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
-    QC_PROP_ROOT := vendor/qcom/proprietary/monaco
-    QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
-    BOARD_OPENSOURCE_DIR := vendor/qcom/opensource/monaco
-    QCOM_MEDIA_ROOT := hardware/qcom/monaco/media
-    BOARD_GPS_DIR := hardware/qcom/monaco/gps
-    BOARD_NXP_DIR := vendor/nxp/opensource/monaco
-else
-    QC_PROP_ROOT := vendor/qcom/proprietary
-    QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
-    BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
-    QCOM_MEDIA_ROOT := hardware/qcom/media
-    BOARD_GPS_DIR := hardware/qcom/gps
-    BOARD_NXP_DIR := vendor/nxp/opensource
+ifeq ($(TARGET_USES_NQ_NFC), true)
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/nxp/opensource/monaco/commonsys/packages/apps/Nfc \
+    vendor/nxp/opensource/monaco/commonsys/external/libnfc-nci \
+    vendor/nxp/opensource/monaco/commonsys/frameworks
 endif
 
-#include $(QC_PROP_ROOT)/common/copy_files.mk
+ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
+PREBUILT_KERNEL := true
+PRODUCT_VENDOR_KERNEL_HEADERS := device/qcom/monaco/kernel-headers
+endif
+
+#include $(QC_PROP_ROOT)/common/monaco/copy_files.mk
 
 BUILD_BROKEN_DUP_RULES := true
 
@@ -187,8 +195,8 @@ PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
 #WearQSTA Wakelock by default disabled
 PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
 
-PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/qcwcn/wifi_hal
-PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/cld80211-lib
+PRODUCT_SOONG_NAMESPACES += $(QCOM_WLAN_ROOT)/qcwcn/wifi_hal
+PRODUCT_SOONG_NAMESPACES += $(QCOM_WLAN_ROOT)/cld80211-lib
 
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
@@ -416,11 +424,6 @@ PRODUCT_COPY_FILES += $(BOARD_COMMON_DIR)/media/media_profiles.xml:$(TARGET_COPY
 endif
 
 ###########
-# Target configurations
-
-QCOM_BOARD_PLATFORMS += monaco
-
-
 #Default vendor image configuration
 ENABLE_VENDOR_IMAGE := true
 
@@ -660,6 +663,9 @@ TARGET_SUPPORTS_S2D := false
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
+ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
+$(call inherit-product-if-exists, $(QC_PROP_ROOT)/wear/common/vendor_products.mk)
+else
 ifeq ($(TARGET_USES_QSSI), true)
 $(foreach sdefs, $(sort $(wildcard vendor/qcom/defs/product-defs/system/*.mk)), \
     $(call inherit-product, $(sdefs)))
@@ -703,6 +709,7 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/vibrator_
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/perf-product-*.mk)
 endif
 ###################################################################################
+endif
 
 #Set power and stem_primary buttons locations
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \

@@ -17,7 +17,7 @@ ifneq ($(strip $(TARGET_NO_BOOTLOADER)),true)
 ifneq ($(strip $(TARGET_SIGNONLY_BOOTLOADER)),true)
 
 # Compile
-include bootable/bootloader/edk2/AndroidBoot.mk
+-include bootable/bootloader/edk2/AndroidBoot.mk
 
 $(INSTALLED_BOOTLOADER_MODULE): $(TARGET_EMMC_BOOTLOADER) | $(ACP)
 else
@@ -46,6 +46,17 @@ $(BUILT_TARGET_FILES_PACKAGE): $(INSTALLED_BOOTLOADER_MODULE)
 
 droidcore: $(INSTALLED_BOOTLOADER_MODULE)
 droidcore-unbundled: $(INSTALLED_BOOTLOADER_MODULE)
+endif
+
+#----------------------------------------------------------------------
+# Compile Linux Kernel
+#----------------------------------------------------------------------
+ifeq ($(PREBUILT_KERNEL), true)
+# copy kernel headers to the build tree
+$(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr: $(wildcard $(PRODUCT_VENDOR_KERNEL_HEADERS)/*)
+    rm -rf $@
+    mkdir -p $@/include
+    cp -a $(PRODUCT_VENDOR_KERNEL_HEADERS)/. $@/include
 endif
 
 #----------------------------------------------------------------------
@@ -164,6 +175,9 @@ else
 endif # BOARD_WLAN_DIR
 endif # BOARD_HAS_QCOM_WLAN
 
+ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
+    include $(BOARD_COMMON_DIR)/generate_extra_images.mk
+endif
 
 #----------------------------------------------------------------------
 # Configs common to AndroidBoard.mk for all targets

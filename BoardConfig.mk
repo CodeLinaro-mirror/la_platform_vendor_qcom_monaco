@@ -15,7 +15,12 @@ TARGET_CPU_VARIANT := cortex-a73
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := true
 
-TARGET_NO_BOOTLOADER := false
+ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED),true)
+    TARGET_NO_BOOTLOADER := true
+else
+    TARGET_NO_BOOTLOADER := false
+endif
+
 TARGET_USES_UEFI := true
 TARGET_NO_KERNEL := false
 TARGET_COMPILE_WITH_MSM_KERNEL := true
@@ -225,6 +230,8 @@ TARGET_PD_SERVICE_ENABLED := true
 #Enable peripheral manager
 TARGET_PER_MGR_ENABLED := true
 
+TARGET_RELEASETOOLS_EXTENSIONS := device/qcom/common/monaco
+
 # Enable dex pre-opt to speed up initial boot
 ifeq ($(HOST_OS),linux)
     ifeq ($(WITH_DEXPREOPT),)
@@ -253,8 +260,10 @@ endif
 # This is the End of BoardConfig.mk file.
 # Now, Pickup other split Board.mk files:
 #################################################################################
+ifneq ($(WEAR_OS_BUILD_SYSTEM_ENABLED),true)
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
+endif
 -include vendor/qcom/defs/board-defs/legacy/bt-commonsys-intf-legacy-board.mk
 -include vendor/qcom/defs/board-defs/legacy/bt-vendor-proprietary-board.mk
 
@@ -301,6 +310,10 @@ BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 BOARD_VSEPOLICY_DIR ?= device/qcom/sepolicy_vndr
 #include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
 
+# Target configurations
+
+QCOM_BOARD_PLATFORMS += monaco
+
 ifeq ($(PREBUILT_KERNEL), true)
 LOCAL_KERNEL := device/qcom/monaco-kernel/kernel
 PRODUCT_COPY_FILES += \
@@ -332,9 +345,18 @@ prepend-kernel-modules = $(eval $1 := $2 $(filter-out $2,$($1)))
 
 first_stage_modules := $(call get-kernel-modules,.)
 second_stage_modules := $(call get-kernel-vendor-modules,.)
-#As of now system modules not loading, keep it null
-gki_modules :=
-#$(call get-kernel-system-modules,.)
+
+################################################################################
+# SYSTEM DLKMs
+# List of GKI modules to be added to system_dlkm image starting Android-U
+
+gki_modules := $(wildcard $(KERNEL_PREBUILT_DIR)/system_dlkm/flatten/lib/modules/*.ko)
+BOARD_SYSTEM_KERNEL_MODULES := $(gki_modules)
+
+ifeq ($(BOARD_SYSTEM_KERNEL_MODULES),)
+  $(warning No SYSTEM_DLKMs specified; this is bad. Bailing...)
+endif
+# ################################################################################
 
 BOARD_VENDOR_KERNEL_MODULES := $(wildcard device/qcom/monaco-kernel/*.ko)
 
@@ -347,7 +369,7 @@ vendor_dlkm_modules_all := $(shell cat $(KERNEL_PREBUILT_DIR)/vendor_dlkm.module
 techpack_modules := $(shell cat $(KERNEL_PREBUILT_DIR)/vendor_dlkm.modules.load | grep extra/private/msm-qcom-cw-modules/*)
 second_stage_modules_withouttechpacks := $(addprefix $(KERNEL_PREBUILT_DIR)/,$(notdir $(filter-out $(techpack_modules),$(vendor_dlkm_modules_all))))
 
-$(call prepend-kernel-modules,BOARD_VENDOR_RAMDISK_KERNEL_MODULES,$(first_stage_modules) $(gki_modules) $(second_stage_modules_withouttechpacks))
+$(call prepend-kernel-modules,BOARD_VENDOR_RAMDISK_KERNEL_MODULES,$(first_stage_modules) $(second_stage_modules_withouttechpacks))
 #append techpack_modules explicitly
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
     $(KERNEL_PREBUILT_DIR)/msm_kgsl.ko \
@@ -376,3 +398,4 @@ BOARD_RECOVERY_KERNEL_MODULES_BLOCKLIST_FILE := $(wildcard $(KERNEL_PREBUILT_DIR
 endif
 
 endif
+
