@@ -113,6 +113,9 @@ TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
 # Flag to enable OPM Modules
 TARGET_SUPPORTS_OPM := false
 
+#Tempory disabled Location Feature
+EXCLUDE_LOCATION_FEATURES := true
+
 # Flag to be used to enable WristOrientation hal
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
 # Enable wrist orientation
