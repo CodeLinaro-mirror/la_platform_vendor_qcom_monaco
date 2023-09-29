@@ -283,8 +283,8 @@ PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
 
 
 PRODUCT_PACKAGES += fastbootd
-# Add default implementation of fastboot HAL.
-PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
+# Add default implementation of fastboot AIDL.
+PRODUCT_PACKAGES += android.hardware.fastboot-service.example_recovery
 
 # enable vbmeta_system
 BOARD_AVB_VBMETA_SYSTEM := system product system_ext
