@@ -139,3 +139,6 @@ qemu.hw.mainkeys=1
 
 #Expose aux camera for below packages
 vendor.camera.aux.packagelist=org.codeaurora.snapcam
+
+#This has to be updated and enabled by oem for gptee TA path
+#ro.gptee.ta.path=
