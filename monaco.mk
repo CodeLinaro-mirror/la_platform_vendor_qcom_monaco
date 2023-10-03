@@ -375,6 +375,9 @@ TARGET_SUPPORTS_AON_2x := true
 TARGET_ENABLE_QSEECOM := true
 TARGET_ENABLE_DSQB    := true
 
+# Enable bazel build support for kernel techpack
+TARGET_KERNEL_SUPPORTS_BAZEL := true
+
 # Audio configuration file
 
 #Enable AHAL and AGM as single process
