@@ -339,7 +339,8 @@ BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES := true
 BUILD_BROKEN_CLANG_PROPERTY := true
 
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-include device/qcom/sepolicy_vndr/SEPolicy.mk
+BOARD_VSEPOLICY_DIR ?= device/qcom/sepolicy_vndr
+include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
 else
 ifneq ($(BOARD_SEPOLICY_DIR), )
    include $(BOARD_SEPOLICY_DIR)/SEPolicy.mk
