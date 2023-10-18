@@ -112,6 +112,14 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>default</instance>
         </interface>
     </hal>
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <version>1</version>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <!-- Iop HAL service -->
     <hal format="hidl">
         <name>vendor.qti.hardware.iop</name>
@@ -130,8 +138,12 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
        <interface>
            <name>ISecureElement</name>
            <instance>SIM1</instance>
-           <instance>eSE1</instance>
        </interface>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.secure_element</name>
+        <version>1</version>
+        <fqname>ISecureElement/eSE1</fqname>
     </hal>
     <!-- QSEECom HAL service -->
     <hal format="hidl">
