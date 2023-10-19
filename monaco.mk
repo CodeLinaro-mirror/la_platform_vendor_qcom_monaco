@@ -175,7 +175,7 @@ PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
 
 PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
