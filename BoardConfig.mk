@@ -337,6 +337,8 @@ BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES := true
 #Clang property is deprecated, To by pass errors from using clang
 BUILD_BROKEN_CLANG_PROPERTY := true
+#Disable behaviour of the partition images only include what they'd have on a clean build
+BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 BOARD_VSEPOLICY_DIR ?= device/qcom/sepolicy_vndr
