@@ -172,9 +172,6 @@ PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
 PRODUCT_PACKAGES += \
-    android.hardware.cas@1.2-service-lazy
-
-PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
 
