@@ -375,6 +375,9 @@ TARGET_ENABLE_DSQB    := true
 # Enable bazel build support for kernel techpack
 TARGET_KERNEL_SUPPORTS_BAZEL := true
 
+#Disable Audio for Bring up
+AUDIO_USE_STUB_HAL := true
+
 # Audio configuration file
 
 #Enable AHAL and AGM as single process
@@ -648,7 +651,7 @@ ifeq ($(TARGET_KERNEL_VERSION), 5.15)
     TARGET_USES_NEW_ION := true
 
     # Disable DLKM generation until build support is available
-    TARGET_KERNEL_DLKM_DISABLE := false
+    TARGET_KERNEL_DLKM_DISABLE := true
 
     # Tech specific flags
     TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := true
@@ -658,9 +661,10 @@ ifeq ($(TARGET_KERNEL_VERSION), 5.15)
     TARGET_KERNEL_DLKM_DATA_OVERRIDE := false
     TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := false
     TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := false
-    TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
+    TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := false
+    TARGET_KERNEL_DLKM_SECUREMSM_QTEE_OVERRIDE := false
     TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
-    TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
+    TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := false
     TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := false
     TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
     TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
