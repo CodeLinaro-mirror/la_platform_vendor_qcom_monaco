@@ -183,6 +183,9 @@ PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
 #WearQSTA Wakelock by default disabled
 PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
 
+PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/qcwcn/wifi_hal
+PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/cld80211-lib
+
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
