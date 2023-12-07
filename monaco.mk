@@ -372,6 +372,9 @@ TARGET_SUPPORTS_AON_2x := true
 TARGET_ENABLE_QSEECOM := true
 TARGET_ENABLE_DSQB    := true
 
+TARGET_USES_QMAA_OVERRIDE_RPMB := true
+TARGET_USES_QMAA_OVERRIDE_GPT  := true
+
 # Enable bazel build support for kernel techpack
 TARGET_KERNEL_SUPPORTS_BAZEL := true
 
