@@ -81,4 +81,4 @@ if [ -d "$XCOMP64" ]; then
   fi
 fi
 
-export TARGET_BOARD_PLATFORM=$(get_build_var TARGET_BOARD_PLATFORM)
+export TARGET_BOARD_PLATFORM=monaco
