@@ -307,13 +307,6 @@ HAPTICS_OFFLOAD_SUPPORT := true
 #flag for qspm compilation
 TARGET_USES_QSPM := true
 
-#Temp: will remove once bringup done
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-BOARD_HAS_QCOM_WLAN := false
-BOARD_HAVE_BLUETOOTH := false
-BOARD_HAVE_QCOM_FM := false
-endif
-
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
