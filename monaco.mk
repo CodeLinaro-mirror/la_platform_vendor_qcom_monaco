@@ -375,6 +375,7 @@ TARGET_ENABLE_DSQB    := true
 
 TARGET_USES_QMAA_OVERRIDE_RPMB := true
 TARGET_USES_QMAA_OVERRIDE_GPT  := true
+TARGET_USES_QMAA_OVERRIDE_GP := true
 
 # Enable bazel build support for kernel techpack
 TARGET_KERNEL_SUPPORTS_BAZEL := true
