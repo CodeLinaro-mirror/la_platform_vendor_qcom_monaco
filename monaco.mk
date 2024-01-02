@@ -471,6 +471,9 @@ PRODUCT_PACKAGES += gpio-keys.kl
 PRODUCT_PACKAGES += libvolumelistener
 
 ifeq ($(ENABLE_AB), true)
+
+$(call soong_config_set,bootctrl,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
+
 # A/B related packages
 PRODUCT_PACKAGES += update_engine \
     update_engine_client \
