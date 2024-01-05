@@ -507,6 +507,11 @@ ro.bluetooth.a2dp_offload.supported=true
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.bluetooth.a2dp_offload.cap=sbc-aac
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    bluetooth.a2dp.source.aptx_priority.config=-1 \
+    bluetooth.a2dp.source.aptx_hd_priority.config=-1 \
+    bluetooth.a2dp.source.ldac_priority.config=-1
+
 # Vendor property for enable A2DP offload
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.disabled =false
