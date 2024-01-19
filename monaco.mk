@@ -371,8 +371,6 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
-TARGET_SUPPORTS_AON_2x := true
-
 TARGET_ENABLE_QSEECOM := true
 TARGET_ENABLE_DSQB    := true
 
