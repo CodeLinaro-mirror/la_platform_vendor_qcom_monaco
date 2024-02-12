@@ -579,6 +579,12 @@ ifeq ($(ENABLE_VENDOR_IMAGE), true)
 KMGK_USE_QTI_SERVICE := false
 endif
 
+#RKP
+PRODUCT_PRODUCT_PROPERTIES += \
+    remote_provisioning.enable_rkpd=true \
+    remote_provisioning.strongbox.rkp_only=true \
+    remote_provisioning.hostname=remoteprovisioning.googleapis.com
+
 BOARD_VNDK_VERSION := current
 TARGET_MOUNT_POINTS_SYMLINKS := false
 
