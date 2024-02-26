@@ -32,6 +32,7 @@ BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
+
 ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
     QC_PROP_ROOT := vendor/qcom/proprietary/monaco
     QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
@@ -56,6 +57,7 @@ RELAX_USES_LIBRARY_CHECK := true
 ########## WEARABLES Specific Flags  #####################
 
 TARGET_SUPPORTS_WEARABLES := true
+$(call soong_config_set,secureprocessor_wearable_qti,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
 
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
@@ -110,7 +112,10 @@ TARGET_SUPPORTS_AON_FW_LOADER :=true
 TARGET_SUPPORTS_SIDEKICK_METRICS := true
 
 # Flag to enable DisplayOffload hal
-TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
+TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
+
+# Flag to enable OPM Modules
+TARGET_SUPPORTS_OPM := false
 
 # Flag to be used to enable WristOrientation hal
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
@@ -171,10 +176,7 @@ PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
 PRODUCT_PACKAGES += \
-    android.hardware.cas@1.2-service-lazy
-
-PRODUCT_PACKAGES += \
-    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
 
 PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
@@ -238,8 +240,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
 
-# Set API Level for T
-SHIPPING_API_LEVEL ?= 33
+# Set API Level for U
+SHIPPING_API_LEVEL ?= 34
 PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 # true: earlycon and console enabled
@@ -279,8 +281,8 @@ PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
 
 
 PRODUCT_PACKAGES += fastbootd
-# Add default implementation of fastboot HAL.
-PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
+# Add default implementation of fastboot AIDL.
+PRODUCT_PACKAGES += android.hardware.fastboot-service.example_recovery
 
 # enable vbmeta_system
 BOARD_AVB_VBMETA_SYSTEM := system product system_ext
@@ -342,8 +344,6 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
 TARGET_DEFINES_DALVIK_HEAP := true
 
-# Temporary bring-up config -->
-PRODUCT_SUPPORTS_VERITY := false
 # Temporary bring-up config <--
 ###########
 PRODUCT_PROPERTY_OVERRIDES  += \
@@ -371,12 +371,24 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
-TARGET_SUPPORTS_AON_2x := true
-
 TARGET_ENABLE_QSEECOM := true
 TARGET_ENABLE_DSQB    := true
 
+TARGET_USES_QMAA_OVERRIDE_RPMB := true
+TARGET_USES_QMAA_OVERRIDE_GPT  := true
+TARGET_USES_QMAA_OVERRIDE_GP := true
+
+# Enable bazel build support for kernel techpack
+TARGET_KERNEL_SUPPORTS_BAZEL := true
+
+#Flag to handle for Audio Bring up
+AUDIO_USE_STUB_HAL := false
+
 # Audio configuration file
+
+#Enable AHAL and AGM as single process
+TARGET_USES_AGM_HIDL := true
+
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
 else
@@ -384,7 +396,7 @@ else
 endif # BOARD_OPENSOURCE_DIR
 
 
-$(call inherit-product, device/google/clockwork/build/clockwork_google.mk)
+$(call inherit-product, device/google/clockwork/build/clockwork.mk)
 # List available watch ringtones in Settings->Sound->Watch ringtone option
 $(call inherit-product, device/google/clockwork/build/clockwork_ringtones.mk)
 # Add all supported software sudio codecs to PRODUCT_PACKAGES
@@ -460,13 +472,15 @@ PRODUCT_PACKAGES += gpio-keys.kl
 PRODUCT_PACKAGES += libvolumelistener
 
 ifeq ($(ENABLE_AB), true)
+
+$(call soong_config_set,bootctrl,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
+
 # A/B related packages
 PRODUCT_PACKAGES += update_engine \
     update_engine_client \
     update_verifier \
-    android.hardware.boot@1.2-impl-qti \
-    android.hardware.boot@1.2-impl-qti.recovery \
-    android.hardware.boot@1.2-service
+    android.hardware.boot-service.qti \
+    android.hardware.boot-service.qti.recovery
 
 PRODUCT_HOST_PACKAGES += \
     brillo_update_payload
@@ -483,8 +497,6 @@ DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco/framework_manifest.xml
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
       ro.bt.bdaddr_path=/mnt/vendor/persist/bdaddr.txt
 
-TARGET_USE_WEAR_QC_BT_STACK := false
-
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.vendor.qcom.bluetooth.soc=slate
 
@@ -495,6 +507,11 @@ ro.bluetooth.a2dp_offload.supported=true
 # Add offload codecs
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.bluetooth.a2dp_offload.cap=sbc-aac
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    bluetooth.a2dp.source.aptx_priority.config=-1 \
+    bluetooth.a2dp.source.aptx_hd_priority.config=-1 \
+    bluetooth.a2dp.source.ldac_priority.config=-1
 
 # Vendor property for enable A2DP offload
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -546,17 +563,6 @@ PRODUCT_COPY_FILES += \
 
 #$(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
 
-#
-# system prop for opengles version
-#
-# 196608 is decimal for 0x30000 to report version 3
-# 196609 is decimal for 0x30001 to report version 3.1
-# 196610 is decimal for 0x30002 to report version 3.2
-PRODUCT_PROPERTY_OVERRIDES  += \
-    ro.opengles.version=196609
-
-
-
 # MIDI feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
@@ -570,8 +576,14 @@ TARGET_MOUNT_POINTS_SYMLINKS := false
 
 #set KMGK_USE_QTI_SERVICE to true to enable QTI KEYMASTER and GATEKEEPER HIDLs
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
-KMGK_USE_QTI_SERVICE := true
+KMGK_USE_QTI_SERVICE := false
 endif
+
+#RKP
+PRODUCT_PRODUCT_PROPERTIES += \
+    remote_provisioning.enable_rkpd=true \
+    remote_provisioning.strongbox.rkp_only=true \
+    remote_provisioning.hostname=remoteprovisioning.googleapis.com
 
 BOARD_VNDK_VERSION := current
 TARGET_MOUNT_POINTS_SYMLINKS := false
@@ -659,21 +671,25 @@ ifeq ($(TARGET_KERNEL_VERSION), 5.15)
     TARGET_USES_NEW_ION := true
 
     # Disable DLKM generation until build support is available
-    TARGET_KERNEL_DLKM_DISABLE := false
+    TARGET_KERNEL_DLKM_DISABLE := true
 
     # Tech specific flags
-    TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := false
-    TARGET_KERNEL_DLKM_BT_OVERRIDE := false
+    TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := true
+    TARGET_KERNEL_DLKM_BT_OVERRIDE := true
     TARGET_KERNEL_DLKM_CAMERA_OVERRIDE := false
-    TARGET_KERNEL_DLKM_NFC_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DATA_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := false
-    TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := false
+    TARGET_KERNEL_DLKM_NFC_OVERRIDE := true
+    TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := true
+    TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := true
     TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
+    TARGET_KERNEL_DLKM_SECUREMSM_QTEE_OVERRIDE := true
+    TARGET_KERNEL_DLKM_DATA_OVERRIDE := true
+    TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := true
+    TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := true
+    TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := true
     TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
     TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
-    TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := false
-    TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
+    TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
+    TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
     TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
     NEED_AIDL_NDK_PLATFORM_BACKEND := true
     # Temp changes
@@ -702,6 +718,7 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/adsprpc_v
 #############include BT make files#################################################
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-opensource-product.mk)
 ifeq ($(TARGET_USE_WEAR_QC_BT_STACK),true)
+$(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/bt-commonsys-intf-legacy-board.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
 endif

@@ -275,10 +275,7 @@ USE_SENSOR_MULTI_HAL := true
 ifeq ($(AB_OTA_UPDATER), true)
 #namespace definition for librecovery_updater
 #differentiate legacy 'sg' or 'bsg' 'non-ufs' framework
-SOONG_CONFIG_NAMESPACES += ufsbsg
-
-SOONG_CONFIG_ufsbsg += ufsframework
-SOONG_CONFIG_ufsbsg_ufsframework := bsg
+$(call soong_config_set,ufsbsg, ufsframework, bsg)
 endif
 
 ifneq ($(TARGET_USES_KERNEL_PLATFORM),true)
@@ -310,13 +307,6 @@ HAPTICS_OFFLOAD_SUPPORT := true
 #flag for qspm compilation
 TARGET_USES_QSPM := true
 
-#Temp: will remove once bringup done
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-BOARD_HAS_QCOM_WLAN := true
-BOARD_HAVE_BLUETOOTH := false
-BOARD_HAVE_QCOM_FM := false
-endif
-
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
@@ -336,9 +326,16 @@ BUILD_BROKEN_USES_BUILD_HOST_SHARED_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
+#Python 2 is no longer supported, To by pass errors from using py2
+BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES := true
+#Clang property is deprecated, To by pass errors from using clang
+BUILD_BROKEN_CLANG_PROPERTY := true
+#Disable behaviour of the partition images only include what they'd have on a clean build
+BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-include device/qcom/sepolicy_vndr/SEPolicy.mk
+BOARD_VSEPOLICY_DIR ?= device/qcom/sepolicy_vndr
+include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
 else
 ifneq ($(BOARD_SEPOLICY_DIR), )
    include $(BOARD_SEPOLICY_DIR)/SEPolicy.mk
