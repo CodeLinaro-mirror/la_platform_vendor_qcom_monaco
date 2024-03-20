@@ -343,3 +343,79 @@ else
    include device/qcom/sepolicy/SEPolicy.mk
 endif # BOARD_SEPOLICY_DIR
 endif
+
+ifeq ($(PREBUILT_KERNEL), true)
+LOCAL_KERNEL := device/qcom/monaco-kernel/kernel
+PRODUCT_COPY_FILES += \
+        $(LOCAL_KERNEL):kernel
+BOARD_PREBUILT_DTBIMAGE_DIR := device/qcom/monaco-kernel
+BOARD_PREBUILT_DTBOIMAGE := device/qcom/monaco-kernel/dtbo.img
+KERNEL_PREBUILT_DIR := device/qcom/monaco-kernel
+
+# copy prebuild ko to the build tree
+define get-kernel-modules
+$(if $(wildcard $(KERNEL_PREBUILT_DIR)/$(1)/modules.load), \
+        $(addprefix $(KERNEL_PREBUILT_DIR)/$(1)/,$(notdir $(file < $(KERNEL_PREBUILT_DIR)/$(1)/modules.load))), \
+        $(wildcard $(KERNEL_PREBUILT_DIR)/$(1)/*.ko))
+endef
+
+define get-kernel-system-modules
+$(if $(wildcard $(KERNEL_PREBUILT_DIR)/$(1)/system_dlkm.modules.load), \
+        $(addprefix $(KERNEL_PREBUILT_DIR)/$(1)/system_dlkm/lib/modules/$(shell basename $(KERNEL_PREBUILT_DIR)/system_dlkm/lib/modules/*/)/,$(shell tr '\n' ' ' < $(KERNEL_PREBUILT_DIR)/$(1)/system_dlkm.modules.load)), \
+        $(wildcard $(KERNEL_PREBUILT_DIR)/$(1)/*.ko))
+endef
+
+define get-kernel-vendor-modules
+$(if $(wildcard $(KERNEL_PREBUILT_DIR)/$(1)/vendor_dlkm.modules.load), \
+        $(addprefix $(KERNEL_PREBUILT_DIR)/$(1)/,$(notdir $(file < $(KERNEL_PREBUILT_DIR)/$(1)/vendor_dlkm.modules.load))), \
+        $(wildcard $(KERNEL_PREBUILT_DIR)/$(1)/*.ko))
+endef
+
+prepend-kernel-modules = $(eval $1 := $2 $(filter-out $2,$($1)))
+
+first_stage_modules := $(call get-kernel-modules,.)
+second_stage_modules := $(call get-kernel-vendor-modules,.)
+#As of now system modules not loading, keep it null
+gki_modules :=
+#$(call get-kernel-system-modules,.)
+
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard device/qcom/monaco-kernel/*.ko)
+
+$(call prepend-kernel-modules,BOARD_GKI_KERNEL_MODULES,$(gki_modules))
+$(call prepend-kernel-modules,BOARD_VENDOR_KERNEL_MODULES,$(second_stage_modules))
+
+#vendor_dlkm.modules.load contails all vendor kernel modules
+#filter out all techpack modules
+vendor_dlkm_modules_all := $(shell cat $(KERNEL_PREBUILT_DIR)/vendor_dlkm.modules.load)
+techpack_modules := $(shell cat $(KERNEL_PREBUILT_DIR)/vendor_dlkm.modules.load | grep extra/private/msm-qcom-cw-modules/*)
+second_stage_modules_withouttechpacks := $(addprefix $(KERNEL_PREBUILT_DIR)/,$(notdir $(filter-out $(techpack_modules),$(vendor_dlkm_modules_all))))
+
+$(call prepend-kernel-modules,BOARD_VENDOR_RAMDISK_KERNEL_MODULES,$(first_stage_modules) $(gki_modules) $(second_stage_modules_withouttechpacks))
+#append techpack_modules explicitly
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(KERNEL_PREBUILT_DIR)/msm_kgsl.ko \
+    $(KERNEL_PREBUILT_DIR)/msm_drm.ko \
+    $(KERNEL_PREBUILT_DIR)/qseecom_dlkm.ko \
+    $(KERNEL_PREBUILT_DIR)/smcinvoke_dlkm.ko
+
+$(call prepend-kernel-modules,BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD,$(first_stage_modules))
+
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES)
+# remove CFG80211 & MAC80211 modules from recovey
+# dependency on rfkill module
+# rfkill module is GKI / System module
+# GKI / System modules can't be loaded in recovery boot
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out $(KERNEL_PREBUILT_DIR)/cfg80211.ko,$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out $(KERNEL_PREBUILT_DIR)/mac80211.ko,$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(wildcard $(KERNEL_PREBUILT_DIR)/vendor_dlkm.modules.blocklist)
+# vendor ramdisk has second-stage modules for recovery
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(wildcard $(KERNEL_PREBUILT_DIR)/vendor_dlkm.modules.blocklist)
+
+# Add recovery modules for non ab case
+ifeq ($(BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE),false)
+BOARD_RECOVERY_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+BOARD_RECOVERY_KERNEL_MODULES_BLOCKLIST_FILE := $(wildcard $(KERNEL_PREBUILT_DIR)/vendor_dlkm.modules.blocklist)
+endif
+
+endif
