@@ -257,7 +257,7 @@ TARGET_CONSOLE_ENABLED ?=
 TARGET_HAS_GENERIC_KERNEL_HEADERS := true
 
 #Include mainline components
-PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := true
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := false
 
 #Enable product partition Native I/F. It is automatically set to current if
 #the shipping API level for the target is greater than 29
