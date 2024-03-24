@@ -58,6 +58,7 @@ RELAX_USES_LIBRARY_CHECK := true
 
 TARGET_SUPPORTS_WEARABLES := true
 $(call soong_config_set,secureprocessor_wearable_qti,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
+$(call soong-config-set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
 
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
@@ -184,6 +185,9 @@ PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
 PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
 #WearQSTA Wakelock by default disabled
 PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
+
+PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/qcwcn/wifi_hal
+PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/cld80211-lib
 
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
