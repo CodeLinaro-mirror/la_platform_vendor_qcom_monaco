@@ -385,6 +385,9 @@ TARGET_USES_QMAA_OVERRIDE_GP := true
 # Enable bazel build support for kernel techpack
 TARGET_KERNEL_SUPPORTS_BAZEL := true
 
+# Flag to be used to enable dump state support
+PRODUCT_ENABLE_WAER_DUMPSTATE_SUPPORT := true
+
 #Flag to handle for Audio Bring up
 AUDIO_USE_STUB_HAL := false
 
