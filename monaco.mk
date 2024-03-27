@@ -428,6 +428,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 TARGET_DISABLE_DISPLAY := false
 
+#Disable episteme package
+TARGET_SUPPORTS_EPISTEME := false
 
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
