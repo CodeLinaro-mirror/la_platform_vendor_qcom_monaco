@@ -335,7 +335,7 @@ BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 BOARD_VSEPOLICY_DIR ?= device/qcom/sepolicy_vndr
-include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
+#include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
 else
 ifneq ($(BOARD_SEPOLICY_DIR), )
    include $(BOARD_SEPOLICY_DIR)/SEPolicy.mk

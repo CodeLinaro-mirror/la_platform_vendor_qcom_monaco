@@ -392,7 +392,10 @@ TARGET_KERNEL_SUPPORTS_BAZEL := true
 PRODUCT_ENABLE_WAER_DUMPSTATE_SUPPORT := true
 
 #Flag to handle for Audio Bring up
-AUDIO_USE_STUB_HAL := false
+AUDIO_USE_STUB_HAL := true
+
+#Disabled Telephony for bringup
+TARGET_NO_TELEPHONY := true
 
 # Audio configuration file
 
@@ -647,12 +650,13 @@ TARGET_HAS_DIAG_ROUTER := true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-ifneq ($(BOARD_WLAN_DIR), )
-   include $(BOARD_WLAN_DIR)/monaco/wlan.mk
-else
-   include device/qcom/wlan/monaco/wlan.mk
-endif # BOARD_WLAN_DIR
+#ifneq ($(BOARD_WLAN_DIR), )
+#   include $(BOARD_WLAN_DIR)/monaco/wlan.mk
+#else
+#   include device/qcom/wlan/monaco/wlan.mk
+#endif # BOARD_WLAN_DIR
 
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
@@ -676,7 +680,6 @@ ifeq ($(TARGET_USES_QSSI), true)
     # Also, since we're going to skip building the system image, we also skip
     # building the OTA package. We'll build this at a later step.
     TARGET_SKIP_OTA_PACKAGE := true
-    PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 endif
 
 ifeq ($(TARGET_KERNEL_VERSION), 5.15)
@@ -686,22 +689,22 @@ ifeq ($(TARGET_KERNEL_VERSION), 5.15)
     TARGET_KERNEL_DLKM_DISABLE := true
 
     # Tech specific flags
-    TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := true
-    TARGET_KERNEL_DLKM_BT_OVERRIDE := true
+    TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := false
+    TARGET_KERNEL_DLKM_BT_OVERRIDE := false
     TARGET_KERNEL_DLKM_CAMERA_OVERRIDE := false
-    TARGET_KERNEL_DLKM_NFC_OVERRIDE := true
-    TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := true
-    TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := true
-    TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
-    TARGET_KERNEL_DLKM_SECUREMSM_QTEE_OVERRIDE := true
-    TARGET_KERNEL_DLKM_DATA_OVERRIDE := true
-    TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := true
-    TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := true
-    TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := true
+    TARGET_KERNEL_DLKM_NFC_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := false
+    TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := false
+    TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := false
+    TARGET_KERNEL_DLKM_SECUREMSM_QTEE_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DATA_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := false
+    TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := false
     TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
-    TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
-    TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
-    TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
+    TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := false
+    TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := false
+    TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
     TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
     NEED_AIDL_NDK_PLATFORM_BACKEND := true
     # Temp changes
