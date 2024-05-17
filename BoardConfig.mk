@@ -3,8 +3,6 @@
 # Product-specific compile-time definitions.
 #
 
-BOARD_SYSTEMSDK_VERSIONS := $(SHIPPING_API_LEVEL)
-
 TARGET_BOARD_PLATFORM := monaco
 TARGET_BOOTLOADER_BOARD_NAME := monaco
 
