@@ -4,13 +4,15 @@
         <item>1:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService</item>
         <item>2:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.DayOfMonthProviderService</item>
         <item>3:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.CurrentTimeProvider</item>
+        <item>4:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.StepsProviderService</item>
         <item>5:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.WorldClockProviderService</item>
         <item>6:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.LauncherProviderService</item>
         <item>7:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.UnreadNotificationsProviderService</item>
-        <item>9:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.calendar.NextEventProviderService</item>
+        <item>9:com.google.android.calendar/com.google.android.apps.calendar.wear.complication.NextEventComplicationService</item>
         <item>12:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.SunriseSunsetProviderService</item>
         <item>14:com.google.android.contacts/com.google.android.wearable.contacts.complications.ContactsComplicationProviderService</item>
         <item>13:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.DayOfWeekProviderService</item>
         <item>16:com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.DayAndDateProviderService</item>
+        <item>17:com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService</item>
     </string-array>
 </resources>
