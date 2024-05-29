@@ -4,7 +4,6 @@ TARGET_USES_AOSP_NFC := true
 WEAR_OS_BUILD_SYSTEM_ENABLED := false
 TARGET_USE_WEAR_QC_BT_STACK := false
 TARGET_BOARD_PLATFORM := monaco
-
 SOC_MANUFACTURER = QTI
 SOC_MODEL = monaco
 # Set SoC manufacturer property
@@ -58,8 +57,10 @@ RELAX_USES_LIBRARY_CHECK := true
 
 TARGET_SUPPORTS_WEARABLES := true
 $(call soong_config_set,secureprocessor_wearable_qti,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
-$(call soong-config-set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
-
+$(call soong_config_set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
+ifeq ($(filter $(PLATFORM_VERSION),15 VanillaIceCream),$(PLATFORM_VERSION))
+$(call soong_config_set,wifi,target_supports_v,true)
+endif
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
 # todo: TARGET_SUPPORTS_ANDROID_WEAR to be removed
