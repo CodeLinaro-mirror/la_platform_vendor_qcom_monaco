@@ -58,7 +58,10 @@ RELAX_USES_LIBRARY_CHECK := true
 
 TARGET_SUPPORTS_WEARABLES := true
 $(call soong_config_set,secureprocessor_wearable_qti,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
-$(call soong-config-set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
+$(call soong_config_set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
+ifeq ($(filter $(PLATFORM_VERSION),14 UpsideDownCake),$(PLATFORM_VERSION))
+$(call soong_config_set,wifi,target_uses_less_than_V,true)
+endif
 
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
