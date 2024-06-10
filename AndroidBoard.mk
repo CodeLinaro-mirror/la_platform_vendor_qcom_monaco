@@ -49,16 +49,6 @@ droidcore-unbundled: $(INSTALLED_BOOTLOADER_MODULE)
 endif
 
 #----------------------------------------------------------------------
-# Compile Linux Kernel
-#----------------------------------------------------------------------
-ifeq ($(TARGET_KERNEL_VERSION), 5.4)
-ifeq ($(KERNEL_DEFCONFIG),)
-     KERNEL_DEFCONFIG := vendor/monaco-debug_defconfig
-endif
-include device/qcom/kernelscripts/kernel_definitions.mk
-endif
-
-#----------------------------------------------------------------------
 # Copy additional target-specific files
 #----------------------------------------------------------------------
 include $(CLEAR_VARS)
@@ -98,18 +88,11 @@ include $(CLEAR_VARS)
 LOCAL_MODULE       := fstab.qcom
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := ETC
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+
 ifeq ($(ENABLE_AB), true)
-LOCAL_SRC_FILES    := fstabs-5.15/fstab_AB_dynamic_partition.qti
+LOCAL_SRC_FILES    := fstabs/fstab_AB_dynamic_partition.qti
 else
-LOCAL_SRC_FILES    := fstabs-5.15/fstab_non_AB_dynamic_partition.qti
-endif
-else
-ifeq ($(ENABLE_AB), true)
-LOCAL_SRC_FILES    := fstabs-5.4/fstab_AB_dynamic_partition.qti
-else
-LOCAL_SRC_FILES    := fstabs-5.4/fstab_non_AB_dynamic_partition.qti
-endif
+LOCAL_SRC_FILES    := fstabs/fstab_non_AB_dynamic_partition.qti
 endif
 
 LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
@@ -120,21 +103,15 @@ include $(CLEAR_VARS)
 LOCAL_MODULE       := fstab.qcom
 LOCAL_MODULE_TAGS  := optional
 LOCAL_MODULE_CLASS := ETC
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
+
 ifeq ($(ENABLE_AB), true)
-LOCAL_SRC_FILES    := fstabs-5.15/fstab_AB_variant.qti
+LOCAL_SRC_FILES    := fstabs/fstab_AB_variant.qti
 else
-LOCAL_SRC_FILES    := fstabs-5.15/fstab_non_AB_variant.qti
+LOCAL_SRC_FILES    := fstabs/fstab_non_AB_variant.qti
 endif
-else
-ifeq ($(ENABLE_AB), true)
-LOCAL_SRC_FILES    := fstabs-5.4/fstab_AB_variant.qti
-else
-LOCAL_SRC_FILES    := fstabs-5.4/fstab_non_AB_variant.qti
-endif
+
 LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
 include $(BUILD_PREBUILT)
-endif
 endif
 # Runtime Resource Overlay package definition
 include $(CLEAR_VARS)

@@ -31,7 +31,6 @@ BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common
 
-
 ifeq ($(WEAR_OS_BUILD_SYSTEM_ENABLED), true)
     QC_PROP_ROOT := vendor/qcom/proprietary/monaco
     QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
@@ -53,6 +52,7 @@ endif
 BUILD_BROKEN_DUP_RULES := true
 
 RELAX_USES_LIBRARY_CHECK := true
+
 ########## WEARABLES Specific Flags  #####################
 
 TARGET_SUPPORTS_WEARABLES := true
@@ -193,27 +193,11 @@ PRODUCT_SOONG_NAMESPACES += hardware/qcom/wlan/cld80211-lib
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
-
 #########################End of Go configs########################################
 
 # Kernel configurations
-ifneq ($(wildcard kernel/msm-4.19),)
-    TARGET_KERNEL_VERSION := 4.19
-    $(warning "Build with 4.19 kernel.")
-else ifneq ($(wildcard kernel/msm-5.4),)
-    TARGET_KERNEL_VERSION := 5.4
-    $(warning "Build with 5.4 kernel.")
-else
-    TARGET_KERNEL_VERSION := 5.15
-    #Kernel platform
-    TARGET_USES_KERNEL_PLATFORM := true
-    $(warning "Build with Kernel platform.")
-    #TARGET_USES_QSSI := true
-endif
-
-ifeq ($(TARGET_KERNEL_VERSION), 5.4)
-TARGET_USES_5.4_KERNEL := true
-endif
+TARGET_KERNEL_VERSION := 6.6
+$(warning "Build with Kernel platform.")
 
 ifeq ($(TARGET_USES_QSSI), true)
 $(call inherit-product, $(BOARD_VCOMMON_DIR)/common.mk)
@@ -224,17 +208,10 @@ endif
 ALLOW_MISSING_DEPENDENCIES := true
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
-ifeq ($(TARGET_USES_QSSI), true)
 # Default A/B configuration
 ENABLE_AB := true
 # Enable virtual-ab by default
 ENABLE_VIRTUAL_AB := true
-else
-# Default A/B configuration
-ENABLE_AB := true
-# Enable virtual-ab by default
-ENABLE_VIRTUAL_AB := true
-endif
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
@@ -328,17 +305,8 @@ POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
 FILESYSTEM_TYPE_vendor=ext4 \
 POSTINSTALL_OPTIONAL_vendor=true
 # Userdata checkpoint end
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.15/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
-else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
-endif
-else
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.15/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
-else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-5.4/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
-endif
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 endif
 
 #fstab.qcom
@@ -438,25 +406,7 @@ TARGET_SUPPORTS_EPISTEME := false
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
 
-#Enable aosp-llvm support for kernel 5.4 compilation
-ifeq ($(TARGET_USES_5.4_KERNEL), true)
-KERNEL_SD_LLVM_SUPPORT := false
-else
-KERNEL_SD_LLVM_SUPPORT := true
-endif
-
-#disable dpp project
-ifeq ($(TARGET_USES_5.4_KERNEL), true)
 TARGET_EXCLUDES_DISPLAY_PP := true
-endif
-
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-TARGET_USES_5.15_KERNEL := true
-endif
-
-ifeq ($(TARGET_USES_5.15_KERNEL), true)
-TARGET_EXCLUDES_DISPLAY_PP := true
-endif
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
@@ -533,15 +483,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.disabled =false
 
-
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
 DEVICE_MANIFEST_SKUS := monaco
 DEVICE_MANIFEST_MONACO_FILES := device/qcom/monaco/manifest_monaco.xml
-else
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.vendor.radio.apm_sim_not_pwdn=0
-DEVICE_MANIFEST_FILE := device/qcom/monaco/manifest.xml
-endif
+
 ifneq ($(BOARD_OPENSOURCE_DIR), )
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(BOARD_COMMON_DIR)/vendor_framework_compatibility_matrix.xml \
@@ -683,35 +627,33 @@ ifeq ($(TARGET_USES_QSSI), true)
     TARGET_SKIP_OTA_PACKAGE := true
 endif
 
-ifeq ($(TARGET_KERNEL_VERSION), 5.15)
-    TARGET_USES_NEW_ION := true
+TARGET_USES_NEW_ION := true
 
-    # Disable DLKM generation until build support is available
-    TARGET_KERNEL_DLKM_DISABLE := true
+# Disable DLKM generation until build support is available
+TARGET_KERNEL_DLKM_DISABLE := true
 
-    # Tech specific flags
-    TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := false
-    TARGET_KERNEL_DLKM_BT_OVERRIDE := false
-    TARGET_KERNEL_DLKM_CAMERA_OVERRIDE := false
-    TARGET_KERNEL_DLKM_NFC_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := false
-    TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := false
-    TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := false
-    TARGET_KERNEL_DLKM_SECUREMSM_QTEE_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DATA_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := false
-    TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := false
-    TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
-    TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := false
-    TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := false
-    TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
-    TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
-    NEED_AIDL_NDK_PLATFORM_BACKEND := true
-    # Temp changes
-    TARGET_SUPPORTS_SIDEKICK_METRICS := false
-    TARGET_SUPPORTS_S2D := false
-endif
+# Tech specific flags
+TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := false
+TARGET_KERNEL_DLKM_BT_OVERRIDE := false
+TARGET_KERNEL_DLKM_CAMERA_OVERRIDE := false
+TARGET_KERNEL_DLKM_NFC_OVERRIDE := false
+TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := false
+TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := false
+TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := false
+TARGET_KERNEL_DLKM_SECUREMSM_QTEE_OVERRIDE := false
+TARGET_KERNEL_DLKM_DATA_OVERRIDE := false
+TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := false
+TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := false
+TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := false
+TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
+TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := false
+TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := false
+TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
+TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
+NEED_AIDL_NDK_PLATFORM_BACKEND := true
+ # Temp changes
+TARGET_SUPPORTS_SIDEKICK_METRICS := false
+TARGET_SUPPORTS_S2D := false
 
 ###################################################################################
 # This is the End of target.mk file.
