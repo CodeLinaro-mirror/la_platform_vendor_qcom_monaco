@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+Copyright (c) 2022,2024 Qualcomm Innovation Center, Inc. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted (subject to the limitations in the
@@ -34,13 +34,20 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
 <resources>
-   <!-- Values array for screen timeout settings
-        Items should be in ascending order and represent the screen timeout in milliseconds.
+    <!-- Values array for screen timeout settings
+         Items should be in ascending order and represent the screen timeout in milliseconds.
     -->
     <string-array name="screen_timeout_entries" translatable="false">
         <item>5000</item>
         <item>10000</item>
         <item>15000</item>
         <item>30000</item>
+    </string-array>
+
+    <!-- Values array for adding extra screen timeout settings
+         Items should be in ascending order and represent the screen timeout in milliseconds.
+    -->
+    <string-array name="extra_screen_timeout_entries" translatable="false">
+        <item>5000</item>
     </string-array>
 </resources>

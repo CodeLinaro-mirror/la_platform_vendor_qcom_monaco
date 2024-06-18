@@ -58,7 +58,10 @@ RELAX_USES_LIBRARY_CHECK := true
 
 TARGET_SUPPORTS_WEARABLES := true
 $(call soong_config_set,secureprocessor_wearable_qti,target_supports_wearable,$(TARGET_SUPPORTS_WEARABLES))
-$(call soong-config-set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
+$(call soong_config_set,wifi,target_supports_wearables,$(TARGET_SUPPORTS_WEARABLES))
+ifeq ($(filter $(PLATFORM_VERSION),14 UpsideDownCake),$(PLATFORM_VERSION))
+$(call soong_config_set,wifi,target_uses_less_than_V,true)
+endif
 
 # Flag to be used when applicable only for LW
 TARGET_SUPPORTS_WEAR_OS := true
@@ -113,7 +116,7 @@ TARGET_SUPPORTS_AON_FW_LOADER :=true
 TARGET_SUPPORTS_SIDEKICK_METRICS := true
 
 # Flag to enable DisplayOffload hal
-TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
+TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
 # Flag to enable OPM Modules
 TARGET_SUPPORTS_OPM := false
@@ -236,7 +239,10 @@ ENABLE_VIRTUAL_AB := true
 endif
 
 ifeq ($(ENABLE_VIRTUAL_AB), true)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
+PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
+PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 endif
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -385,6 +391,9 @@ TARGET_USES_QMAA_OVERRIDE_GP := true
 # Enable bazel build support for kernel techpack
 TARGET_KERNEL_SUPPORTS_BAZEL := true
 
+# Flag to be used to enable dump state support
+PRODUCT_ENABLE_WAER_DUMPSTATE_SUPPORT := true
+
 #Flag to handle for Audio Bring up
 AUDIO_USE_STUB_HAL := false
 
@@ -422,6 +431,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 TARGET_DISABLE_DISPLAY := false
 
+#Disable episteme package
+TARGET_SUPPORTS_EPISTEME := false
 
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
