@@ -598,11 +598,11 @@ TARGET_HAS_DIAG_ROUTER := true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-#ifneq ($(BOARD_WLAN_DIR), )
-#   include $(BOARD_WLAN_DIR)/monaco/wlan.mk
-#else
-#   include device/qcom/wlan/monaco/wlan.mk
-#endif # BOARD_WLAN_DIR
+ifneq ($(BOARD_WLAN_DIR), )
+   include $(BOARD_WLAN_DIR)/monaco/wlan.mk
+else
+   include device/qcom/wlan/monaco/wlan.mk
+endif # BOARD_WLAN_DIR
 
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
@@ -651,7 +651,7 @@ TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := false
 TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := false
 TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := false
 TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
-TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
+TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
 TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
 TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := true
 NEED_AIDL_NDK_PLATFORM_BACKEND := true
