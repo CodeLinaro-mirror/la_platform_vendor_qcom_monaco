@@ -68,6 +68,7 @@ TARGET_SUPPORTS_ANDROID_WEAR := true
 TARGET_SUPPORTS_WEAR_AON := true
 AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 TARGET_SYSTEM_PROP := device/qcom/monaco/system.prop
+TARGET_SYSTEM_PROP += device/qcom/monaco/bluetooth.prop
 # Target supports smartPA
 WEARABLE_SUPPORTS_TFA_SMARTPA := true
 
