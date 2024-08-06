@@ -127,10 +127,10 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.vendor.touch_offload =0
 
 # Flag to enable DeepSleep
-TARGET_SUPPORTS_DS := true
+TARGET_SUPPORTS_DS := false
 
 # Flag to enable Hibernate
-TARGET_SUPPORTS_S2D := true
+TARGET_SUPPORTS_S2D := false
 
 # Flag to enable Hibernation restore from ABL
 TARGET_HIBERNATION_INSECURE_ENABLE := true
