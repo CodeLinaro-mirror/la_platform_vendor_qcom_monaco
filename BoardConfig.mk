@@ -299,7 +299,7 @@ BUILD_BROKEN_CLANG_PROPERTY := true
 BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
 BOARD_VSEPOLICY_DIR ?= device/qcom/sepolicy_vndr
-#include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
+include $(BOARD_VSEPOLICY_DIR)/SEPolicy.mk
 
 ifeq ($(PREBUILT_KERNEL), true)
 LOCAL_KERNEL := device/qcom/monaco-kernel/kernel
