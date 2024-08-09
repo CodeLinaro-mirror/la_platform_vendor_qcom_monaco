@@ -363,9 +363,6 @@ PRODUCT_ENABLE_WAER_DUMPSTATE_SUPPORT := true
 #Flag to handle for Audio Bring up
 AUDIO_USE_STUB_HAL := true
 
-#Disabled Telephony for bringup
-TARGET_NO_TELEPHONY := true
-
 # Audio configuration file
 
 #Enable AHAL and AGM as single process
