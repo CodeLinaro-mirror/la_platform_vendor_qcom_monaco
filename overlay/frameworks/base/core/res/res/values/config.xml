@@ -55,4 +55,7 @@
 
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.27</item>
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.27</item>
+
+    <!-- String indicating the package name of the vendor satellite service implementation -->
+    <string name="config_satellite_service_package" translatable="false">vendor.qti.data.ntnsatapp</string>
 </resources>
