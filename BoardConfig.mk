@@ -279,7 +279,7 @@ HAPTICS_OFFLOAD_SUPPORT := true
 TARGET_USES_QSPM := true
 
 #Disable WLAN for bring up
-BOARD_HAS_QCOM_WLAN := false
+BOARD_HAS_QCOM_WLAN := true
 
 #----------------------------------------------------------------------
 # wlan specific
