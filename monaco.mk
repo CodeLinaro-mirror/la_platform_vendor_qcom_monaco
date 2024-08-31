@@ -225,8 +225,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
 
-# Set API Level for U
-SHIPPING_API_LEVEL ?= 34
+# Set API Level for V
+SHIPPING_API_LEVEL ?= 35
 PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 # true: earlycon and console enabled
