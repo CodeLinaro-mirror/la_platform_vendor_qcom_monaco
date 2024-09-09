@@ -48,6 +48,12 @@
          Any other values will have surprising consequences. -->
    <integer name="config_defaultUiModeType">6</integer>
 
+<!-- Enables framework/mediator support for eSIM. -->
+<bool name="config_wearEsimDevice">true</bool>
+
+<!-- This device uses eUICC, so it is capable of hot swapping -->
+<bool name="config_hotswapCapable">true</bool>
+
 <!-- Ultrasound support for Mic/speaker path -->
 <!-- Whether the default microphone audio source supports near-ultrasound frequencies
      (range of 18 - 21 kHz). -->
