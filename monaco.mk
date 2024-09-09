@@ -108,6 +108,9 @@ TARGET_NOT_SUPPORT_VULKAN := false
 # Flag to be used to enable AONUtility hal
 TARGET_SUPPORTS_AON_UTILITY := true
 
+# Flag to be used to enable AIDL for AONUtility hal
+TARGET_SUPPORTS_AIDL_AON_UTILITY := true
+
 # Flag to be used to enable AONfwLoader hal
 TARGET_SUPPORTS_AIDL_AON_FW_LOADER :=true
 
