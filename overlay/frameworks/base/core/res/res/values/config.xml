@@ -55,4 +55,6 @@
 
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.27</item>
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.27</item>
+
+    <fraction name="config_screenAutoBrightnessDozeScaleFactor">80%</fraction>
 </resources>

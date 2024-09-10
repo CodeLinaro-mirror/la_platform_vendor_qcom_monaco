@@ -30,6 +30,9 @@ TARGET_COMPILE_WITH_MSM_KERNEL := false
 TARGET_SIGNONLY_BOOTLOADER := true
 endif
 
+#Enable INTERACTION_BOOST
+TARGET_USES_INTERACTION_BOOST := true
+
 -include $(QCPATH)/common/monaco/BoardConfigVendor.mk
 include device/google/clockwork/build/ClockworkBoardConfig.mk
 
