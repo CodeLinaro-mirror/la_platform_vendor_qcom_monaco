@@ -90,6 +90,7 @@ CLOCKWORK_ENABLE_HERO_ANGELSWORD_WATCHFACES :=
 CLOCKWORK_DISABLE_HANDWRITING := true
 CLOCKWORK_INCLUDE_OEM_SETUP :=
 CLOCKWORK_ENABLE_DEFAULT_CHARGING_SCREEN := true
+CLOCKWORK_USE_GOOGLE_EUICC_LPA := true
 
 # Add Elements watch faces if not disabled
 CLOCKWORK_DISABLE_ELEMENTS_WATCHFACES := false
@@ -115,14 +116,17 @@ TARGET_NOT_SUPPORT_VULKAN := false
 # Flag to be used to enable AONUtility hal
 TARGET_SUPPORTS_AON_UTILITY := true
 
+# Flag to be used to enable AIDL for AONUtility hal
+TARGET_SUPPORTS_AIDL_AON_UTILITY := true
+
 # Flag to be used to enable AONfwLoader hal
-TARGET_SUPPORTS_AON_FW_LOADER :=true
+TARGET_SUPPORTS_AIDL_AON_FW_LOADER :=true
 
 # Flag to be used to enable sidekick metrics feature
 TARGET_SUPPORTS_SIDEKICK_METRICS := true
 
 # Flag to enable DisplayOffload hal
-TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
+TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
 
 # Flag to enable OPM Modules
 TARGET_SUPPORTS_OPM := false
@@ -135,10 +139,10 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.vendor.touch_offload =0
 
 # Flag to enable DeepSleep
-TARGET_SUPPORTS_DS := true
+TARGET_SUPPORTS_DS := false
 
 # Flag to enable Hibernate
-TARGET_SUPPORTS_S2D := true
+TARGET_SUPPORTS_S2D := false
 
 # Flag to enable Hibernation restore from ABL
 TARGET_HIBERNATION_INSECURE_ENABLE := true
@@ -233,8 +237,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
 
-# Set API Level for U
-SHIPPING_API_LEVEL ?= 34
+# Set API Level for V
+SHIPPING_API_LEVEL ?= 35
 PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 # true: earlycon and console enabled
@@ -375,6 +379,10 @@ AUDIO_USE_STUB_HAL := false
 
 #Enable AHAL and AGM as single process
 TARGET_USES_AGM_HIDL := true
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.audio.ihaladaptervendorextension_enabled=true
+
 
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
