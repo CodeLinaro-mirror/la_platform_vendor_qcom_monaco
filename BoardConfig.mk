@@ -243,6 +243,11 @@ ADD_RADIO_FILES := true
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
+#Enable INTERACTION_BOOST
+ifeq ($(TARGET_SUPPORTS_WEAR_OS),true)
+TARGET_USES_INTERACTION_BOOST := true
+endif
+
 ifeq ($(AB_OTA_UPDATER), true)
 #namespace definition for librecovery_updater
 #differentiate legacy 'sg' or 'bsg' 'non-ufs' framework
