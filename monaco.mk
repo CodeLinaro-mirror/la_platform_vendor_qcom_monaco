@@ -128,7 +128,7 @@ TARGET_SUPPORTS_OPM := false
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
 # Enable wrist orientation
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    config.enable_wristorientation=1 \
+    config.enable_wristorientation=0 \
     persist.vendor.touch_offload =0
 
 # Flag to enable DeepSleep
