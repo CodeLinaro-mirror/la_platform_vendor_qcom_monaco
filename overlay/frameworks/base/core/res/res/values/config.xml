@@ -59,6 +59,14 @@
      (range of 18 - 21 kHz). -->
     <bool name="config_supportMicNearUltrasound">false</bool>
 
+<!-- Whether safe headphone sound dosage warning is enabled or not.
+     This value should only be overlaid to true when a vendor supports
+     offload and has the HAL sound dose interfaces implemented.
+     Otherwise, this can lead to a compliance issue with the safe
+     hearing standards EN50332-3 and IEC62368-1.
+-->
+    <bool name="config_safe_sound_dosage_enabled">true</bool>
+
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.27</item>
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.27</item>
 
