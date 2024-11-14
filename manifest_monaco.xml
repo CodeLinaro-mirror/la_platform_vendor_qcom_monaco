@@ -96,16 +96,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <version>1</version>
         <fqname>INxpNfc/default</fqname>
     </hal>
-    <!-- WifiStats HAL service -->
-    <hal format="hidl">
-        <name>vendor.qti.hardware.wifi.wifilearner</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IWifiStats</name>
-            <instance>wifiStats</instance>
-        </interface>
-    </hal>
     <!-- audio HAL extension service -->
 
     <!-- RIL UIM REMOTE CLIENT -->
@@ -156,16 +146,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         </interface>
     </hal>
 
-   <!-- IMS RTP Service -->
-    <hal format="hidl">
-        <name>vendor.qti.imsrtpservice</name>
-        <transport>hwbinder</transport>
-        <version>3.0</version>
-        <interface>
-            <name>IRTPService</name>
-            <instance>imsrtpservice</instance>
-        </interface>
-    </hal>
     <!-- Factory HAL service -->
     <hal format="hidl">
         <name>vendor.qti.hardware.factory</name>

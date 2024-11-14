@@ -34,20 +34,11 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
 <resources>
-    <!-- Values array for screen timeout settings
-         Items should be in ascending order and represent the screen timeout in milliseconds.
-    -->
-    <string-array name="screen_timeout_entries" translatable="false">
-        <item>5000</item>
-        <item>10000</item>
-        <item>15000</item>
-        <item>30000</item>
-    </string-array>
-
     <!-- Values array for adding extra screen timeout settings
          Items should be in ascending order and represent the screen timeout in milliseconds.
     -->
-    <string-array name="extra_screen_timeout_entries" translatable="false">
+    <integer-array name="extra_screen_timeout_entries" translatable="false">
         <item>5000</item>
-    </string-array>
+    </integer-array>
+
 </resources>

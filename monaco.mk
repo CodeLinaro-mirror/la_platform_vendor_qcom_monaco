@@ -76,6 +76,7 @@ TARGET_SUPPORTS_ANDROID_WEAR := true
 TARGET_SUPPORTS_WEAR_AON := true
 AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 TARGET_SYSTEM_PROP := device/qcom/monaco/system.prop
+TARGET_SYSTEM_PROP += device/qcom/monaco/bluetooth.prop
 # Target supports smartPA
 WEARABLE_SUPPORTS_TFA_SMARTPA := true
 
@@ -135,7 +136,7 @@ TARGET_SUPPORTS_OPM := false
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
 # Enable wrist orientation
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    config.enable_wristorientation=1 \
+    config.enable_wristorientation=0 \
     persist.vendor.touch_offload =0
 
 # Flag to enable DeepSleep
@@ -233,6 +234,9 @@ PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 endif
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Enable support for APEX updates
+$(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
@@ -727,6 +731,9 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.oem.companion_package = "com.google.android.apps.wear.engcompanion" \
     ro.oem.companion_digest = "190ca1fbead519a15c58487e6b12e37be6e6fb4a"
+
+#use the System Weather Provider
+CLOCKWORK_ENABLE_DWF_WEATHER_PROVIDER := true
 
 RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
 
