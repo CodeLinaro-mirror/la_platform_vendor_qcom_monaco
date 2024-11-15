@@ -118,8 +118,10 @@ TARGET_SUPPORTS_AIDL_AON_FW_LOADER :=true
 # Flag to be used to enable sidekick metrics feature
 TARGET_SUPPORTS_SIDEKICK_METRICS := true
 
-# Flag to enable DisplayOffload hal
+# Flag to enable AIDL DisplayOffload hal
 TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
+TARGET_SUPPORTS_HIDL_DISPLAY_OFFLOAD := false
+TARGET_SUPPORTS_AIDL_DISPLAY_OFFLOAD := true
 
 # Flag to enable OPM Modules
 TARGET_SUPPORTS_OPM := false
@@ -129,7 +131,8 @@ TARGET_SUPPORTS_WRIST_ORIENTATION := true
 # Enable wrist orientation
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     config.enable_wristorientation=0 \
-    persist.vendor.touch_offload =0
+    persist.vendor.touch_offload =0  \
+    config.use_aidl_api_for_display_offload=1
 
 # Flag to enable DeepSleep
 TARGET_SUPPORTS_DS := false
