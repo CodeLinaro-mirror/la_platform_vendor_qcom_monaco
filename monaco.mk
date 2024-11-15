@@ -376,10 +376,6 @@ AUDIO_USE_STUB_HAL := false
 #Enable AHAL and AGM as single process
 TARGET_USES_AGM_HIDL := true
 
-PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    ro.audio.ihaladaptervendorextension_enabled=true
-
-
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
 else
@@ -724,3 +720,11 @@ RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
 
 # For quickboot after Deepsleep
 PRODUCT_PACKAGES += monaco_quickboot.rc
+
+# Enable and add libhalvendorextension properties
+PRODUCT_PACKAGES += android.hardware.audio.parameter_parser.example_service \
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.audio.ihaladaptervendorextension_enabled=true \
+    ro.audio.ihaladaptervendorextension_libname="libaudiohalvendorextn.so"
+
