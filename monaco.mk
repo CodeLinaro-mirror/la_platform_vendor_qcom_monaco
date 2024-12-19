@@ -377,7 +377,8 @@ AUDIO_USE_STUB_HAL := false
 TARGET_USES_AGM_HIDL := true
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    ro.audio.ihaladaptervendorextension_enabled=false
+    ro.audio.ihaladaptervendorextension_enabled=true
+
 
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
