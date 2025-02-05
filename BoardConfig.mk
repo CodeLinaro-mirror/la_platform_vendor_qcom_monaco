@@ -103,7 +103,7 @@ endif
          BOARD_SUPER_PARTITION_SIZE := 4096000000
        endif
     else
-        BOARD_SUPER_PARTITION_SIZE := 2684354560
+        BOARD_SUPER_PARTITION_SIZE := 4294967296
         ifeq ($(TARGET_KERNEL_VERSION), 5.15)
             TARGET_RECOVERY_FSTAB := device/qcom/monaco/fstabs-5.15/recovery_non-AB_dynamic_partition.fstab
         else
