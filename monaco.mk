@@ -365,6 +365,7 @@ endif
 
 TARGET_ENABLE_QSEECOM := true
 TARGET_ENABLE_DSQB    := true
+TARGET_ENABLE_SECUREMSM_QSEECOM_FIRST_STAGE := true
 
 TARGET_USES_QMAA_OVERRIDE_RPMB := true
 TARGET_USES_QMAA_OVERRIDE_GPT  := true
@@ -383,10 +384,6 @@ AUDIO_USE_STUB_HAL := false
 
 #Enable AHAL and AGM as single process
 TARGET_USES_AGM_HIDL := true
-
-PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    ro.audio.ihaladaptervendorextension_enabled=true
-
 
 ifneq ($(BOARD_OPENSOURCE_DIR), )
    -include $(TOPDIR)$(BOARD_OPENSOURCE_DIR)/audio-hal/primary-hal/configs/monaco/monaco.mk
@@ -517,10 +514,6 @@ DEVICE_MATRIX_FILE   := $(BOARD_COMMON_DIR)/compatibility_matrix.xml
 KERNEL_MODULES_INSTALL := dlkm
 KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules
 
-# MIDI feature
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
-
 # Wearcore feature
 PRODUCT_COPY_FILES += \
         frameworks/native/data/etc/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml \
@@ -534,10 +527,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:system/etc/permissions/android.software.verified_boot.xml
 
 #$(call inherit-product, device/google/clockwork/build/wearable-mdpi-512-dalvik-heap.mk)
-
-# MIDI feature
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
 #Enable full treble flag
 PRODUCT_FULL_TREBLE_OVERRIDE := true
@@ -739,3 +728,11 @@ RIL_USE_ADB_PROP_FOR_APM_SIM_NOT_PWDN := true
 
 # For quickboot after Deepsleep
 PRODUCT_PACKAGES += monaco_quickboot.rc
+
+# Enable and add libhalvendorextension properties
+PRODUCT_PACKAGES += android.hardware.audio.parameter_parser.example_service \
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.audio.ihaladaptervendorextension_enabled=true \
+    ro.audio.ihaladaptervendorextension_libname="libaudiohalvendorextn.so"
+
