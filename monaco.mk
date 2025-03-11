@@ -241,8 +241,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
 
-# Set API Level for V
-SHIPPING_API_LEVEL ?= 35
+# Set API Level for W
+SHIPPING_API_LEVEL ?= 36
 PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 # true: earlycon and console enabled
@@ -652,7 +652,6 @@ TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
 TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
 TARGET_KERNEL_DLKM_MMRM_OVERRIDE := false
 TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := true
-NEED_AIDL_NDK_PLATFORM_BACKEND := true
  # Temp changes
 TARGET_SUPPORTS_SIDEKICK_METRICS := false
 TARGET_SUPPORTS_S2D := false
