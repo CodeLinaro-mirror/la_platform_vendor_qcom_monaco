@@ -28,6 +28,8 @@ TARGET_COMPILE_WITH_MSM_KERNEL := false
 TARGET_SIGNONLY_BOOTLOADER := true
 endif
 
+BOARD_RAMDISK_USE_LZ4 := true
+
 -include $(QCPATH)/common/monaco/BoardConfigVendor.mk
 include device/google/clockwork/build/ClockworkBoardConfig.mk
 
