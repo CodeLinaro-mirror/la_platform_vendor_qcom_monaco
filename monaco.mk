@@ -115,25 +115,25 @@ CLOCKWORK_HOME_PREBUILTS_CUSTOM_DIR := experimental
 TARGET_NOT_SUPPORT_VULKAN := false
 
 # Flag to be used to enable AONUtility hal
-TARGET_SUPPORTS_AON_UTILITY := true
+TARGET_SUPPORTS_AON_UTILITY := false
 
 # Flag to be used to enable AIDL for AONUtility hal
-TARGET_SUPPORTS_AIDL_AON_UTILITY := true
+TARGET_SUPPORTS_AIDL_AON_UTILITY := false
 
 # Flag to be used to enable AONfwLoader hal
-TARGET_SUPPORTS_AIDL_AON_FW_LOADER :=true
+TARGET_SUPPORTS_AIDL_AON_FW_LOADER :=false
 
 # Flag to be used to enable sidekick metrics feature
 TARGET_SUPPORTS_SIDEKICK_METRICS := true
 
 # Flag to enable DisplayOffload hal
-TARGET_SUPPORTS_DISPLAY_OFFLOAD := true
+TARGET_SUPPORTS_DISPLAY_OFFLOAD := false
 
 # Flag to enable OPM Modules
 TARGET_SUPPORTS_OPM := false
 
 # Flag to be used to enable WristOrientation hal
-TARGET_SUPPORTS_WRIST_ORIENTATION := true
+TARGET_SUPPORTS_WRIST_ORIENTATION := false
 # Enable wrist orientation
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     config.enable_wristorientation=0 \
