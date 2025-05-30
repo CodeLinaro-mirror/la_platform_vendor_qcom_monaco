@@ -34,7 +34,63 @@ BOARD_NXP_DIR := vendor/nxp/opensource/monaco
 QCOM_WLAN_ROOT := hardware/qcom/monaco/wlan
 VENDOR_OPENSOURCE_DIR := vendor/qcom/opensource/monaco
 VENDOR_COMMON_DIR := device/qcom/common/monaco
-LOCAL_PATH := device/qcom/monaco
+
+#Add soongnamepaces for co-existence projects
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/qcom/opensource/monaco \
+    device/qcom/monaco \
+    hardware/qcom/monaco \
+    vendor/qcom/proprietary/monaco \
+    device/qcom/common/monaco \
+    device/qcom/vendor-common/monaco \
+    hardware/qcom/monaco/bootctrl \
+    hardware/qcom/monaco/display \
+    hardware/qcom/monaco/display/gralloc \
+    hardware/qcom/monaco/gps \
+    hardware/qcom/monaco/json-c \
+    hardware/qcom/monaco/media \
+    hardware/qcom/monaco/thermal \
+    hardware/qcom/monaco/wlan \
+    hardware/qcom/monaco/wlan/cld80211-lib \
+    vendor/qcom/opensource/monaco/data-ipa-cfg-mgr \
+    vendor/qcom/opensource/monaco/location \
+    vendor/qcom/opensource/monaco/dataservices \
+    vendor/qcom/opensource/monaco/interfaces \
+    vendor/qcom/opensource/monaco/audio-hal/st-hal \
+    vendor/qcom/opensource/monaco/audio-hal/primary-hal \
+    vendor/qcom/opensource/monaco/bluetooth \
+    vendor/qcom/opensource/monaco/commonsys/dpm \
+    vendor/qcom/opensource/monaco/commonsys/dataservices \
+    vendor/qcom/opensource/monaco/commonsys/bluetooth \
+    vendor/qcom/opensource/monaco/commonsys-intf/bluetooth \
+    vendor/qcom/opensource/monaco/commonsys-intf/display \
+    vendor/qcom/opensource/commonsys-intf/display/services/config \
+    vendor/qcom/opensource/monaco/core-utils \
+    vendor/qcom/opensource/monaco/dpm \
+    vendor/qcom/opensource/monaco/healthd-ext \
+    vendor/qcom/opensource/monaco/mmc-utils \
+    vendor/qcom/opensource/monaco/pal \
+    vendor/qcom/opensource/monaco/power \
+    vendor/qcom/opensource/monaco/recovery-ext \
+    vendor/qcom/opensource/monaco/time-services \
+    vendor/qcom/opensource/monaco/tinyalsa \
+    vendor/qcom/opensource/monaco/tinycompress \
+    vendor/qcom/opensource/monaco/usb \
+    vendor/qcom/opensource/monaco/wlan//utils/sigma-dut \
+    vendor/qcom/opensource/monaco/thermal-engine \
+    vendor/qcom/opensource/monaco/agm \
+    vendor/qcom/opensource/monaco/vibrator \
+    vendor/nxp/opensource/monaco/hidlimpl \
+    vendor/nxp/opensource/monaco/halimpl \
+    vendor/nxp/opensource/monaco/interfaces/nfc \
+    vendor/qcom/opensource/monaco/commonsys/display \
+    vendor/qcom/opensource/monaco/thermal-hal \
+    vendor/qcom/opensource/monaco/telephony \
+    vendor/qcom/opensource/monaco/thermal-hal \
+    vendor/qcom/opensource/monaco/display-core \
+    vendor/qcom/opensource/monaco/display-intf \
+    vendor/qcom/opensource/monaco/core-utils-vendor \
+    vendor/qcom/opensource/monaco/core-utils
 
 ifeq ($(TARGET_USE_WEAR_QC_BT_STACK), true)
     PRODUCT_SOONG_NAMESPACES += \
@@ -55,7 +111,7 @@ PREBUILT_KERNEL := true
 PRODUCT_VENDOR_KERNEL_HEADERS := device/qcom/monaco/kernel-headers
 endif
 
-#include $(QC_PROP_ROOT)/common/monaco/copy_files.mk
+-include $(QC_PROP_ROOT)/common/monaco/copy_files.mk
 
 BUILD_BROKEN_DUP_RULES := true
 
@@ -312,6 +368,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
  checkpoint_gc
 
+LOCAL_PATH := device/qcom/monaco
 ifeq ($(ENABLE_AB), true)
 # Userdata checkpoint start
 AB_OTA_POSTINSTALL_CONFIG += \
