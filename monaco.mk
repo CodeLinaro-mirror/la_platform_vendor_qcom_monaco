@@ -191,9 +191,11 @@ TARGET_SUPPORTS_OPM := false
 
 # Flag to be used to enable WristOrientation hal
 TARGET_SUPPORTS_WRIST_ORIENTATION := true
+TARGET_SUPPORTS_HIDL_WRIST_UTILITY := false
+TARGET_SUPPORTS_AIDL_WRIST_UTILITY := true
 # Enable wrist orientation
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    config.enable_wristorientation=0 \
+    config.enable_wristorientation=1 \
     persist.vendor.touch_offload =0  \
     config.use_aidl_api_for_display_offload=1
 
