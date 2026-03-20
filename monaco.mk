@@ -24,6 +24,7 @@ BOARD_WLAN_DIR := device/qcom/wlan/monaco
 BOARD_DLKM_DIR := $(BOARD_COMMON_DIR)/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/monaco/display
 BOARD_VCOMMON_DIR := device/qcom/vendor-common/monaco
+QC_HARDWARE_ROOT := hardware/qcom/monaco
 QC_PROP_ROOT := vendor/qcom/proprietary/monaco
 QCPATH := vendor/qcom/proprietary/monaco
 QCPATH_COMMONSYS := $(QC_PROP_ROOT)/commonsys
